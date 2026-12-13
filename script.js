@@ -6,6 +6,7 @@ const TELEGRAM_USERNAME = '';
 document.addEventListener('DOMContentLoaded', () => {
   initScrollAnimations();
   initOrderForm();
+  initCookieBanner();
 });
 
 function initScrollAnimations() {
@@ -114,6 +115,14 @@ function initOrderForm() {
   const customerNameInput = document.getElementById('customer-name');
   const orderForm = document.getElementById('order-form');
   const feedback = document.getElementById('form-feedback');
+  const consentCheckbox = document.getElementById('privacy-consent');
+  const consentLabel = document.getElementById('consent-label');
+
+  consentCheckbox?.addEventListener('change', () => {
+    if (consentCheckbox.checked) {
+      consentLabel?.classList.remove('is-invalid');
+    }
+  });
 
   // Pre-select product when clicking any product/set CTA button
   document.querySelectorAll('.select-product-btn').forEach((btn) => {
@@ -143,10 +152,20 @@ function initOrderForm() {
     const wishes = document.getElementById('wishes')?.value.trim() || '';
 
     if (!name || !contact) {
-      feedback.textContent = 'Пожалуйста, укажите имя и контакт (телефон или Telegram), чтобы мы могли связаться с вами.';
+      feedback.textContent = 'Пожалуйста, укажите имя и контакт (телефон, e-mail или Telegram), чтобы мы могли связаться с вами.';
       feedback.className = 'form-note is-error';
       return;
     }
+
+    if (consentCheckbox && !consentCheckbox.checked) {
+      feedback.textContent = 'Пожалуйста, подтвердите согласие на обработку персональных данных.';
+      feedback.className = 'form-note is-error';
+      consentLabel?.classList.add('is-invalid');
+      consentCheckbox.focus();
+      return;
+    }
+
+    consentLabel?.classList.remove('is-invalid');
 
     if (TELEGRAM_USERNAME) {
       const lines = [
@@ -173,3 +192,39 @@ function initOrderForm() {
     }
   });
 }
+
+function initCookieBanner() {
+  const banner = document.getElementById('cookie-banner');
+  const acceptBtn = document.getElementById('cookie-accept-btn');
+  if (!banner || !acceptBtn) return;
+
+  const STORAGE_KEY = 'vosc_cookie_consent';
+  let accepted = false;
+  try {
+    accepted = window.localStorage.getItem(STORAGE_KEY) === 'accepted';
+  } catch {
+    accepted = false;
+  }
+
+  if (accepted) return;
+
+  setTimeout(() => {
+    banner.hidden = false;
+    window.requestAnimationFrame(() => {
+      banner.classList.add('is-visible');
+    });
+  }, 500);
+
+  acceptBtn.addEventListener('click', () => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, 'accepted');
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
+    banner.classList.remove('is-visible');
+    setTimeout(() => {
+      banner.hidden = true;
+    }, 350);
+  });
+}
+

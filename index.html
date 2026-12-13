@@ -393,14 +393,22 @@
           </div>
 
           <div class="form-group">
-            <label for="contact">Телефон или ник в Telegram</label>
-            <input type="text" id="contact" name="contact" placeholder="@username или +7 (999) 000-00-00" required />
+            <label for="contact">Телефон, e-mail или ник в Telegram</label>
+            <input type="text" id="contact" name="contact" placeholder="@username, email или +7 (999) 000-00-00" required />
           </div>
 
           <div class="form-group">
             <label for="wishes">Пожелания к заказу или текст для открытки</label>
             <textarea id="wishes" name="wishes" rows="3" placeholder="Например: в подарок маме, подпишите открытку «С теплом»"></textarea>
           </div>
+
+          <label class="form-consent" id="consent-label">
+            <input type="checkbox" id="privacy-consent" name="consent" required />
+            <span>
+              Я ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a> и даю
+              <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.
+            </span>
+          </label>
 
           <button type="submit" class="btn btn-lg btn-primary btn-block">
             Оформить заказ
@@ -418,9 +426,26 @@
         <strong>Тёплая Вощина</strong>
         <span>Натуральные свечи из медовой вощины ручной работы</span>
       </div>
-      <p class="footer-copy">Сделано с теплом и заботой о вашем уюте ✨</p>
+      <div class="footer-meta">
+        <div class="footer-links">
+          <a href="privacy.html">Политика конфиденциальности</a>
+          <a href="consent.html">Согласие на обработку ПДн</a>
+        </div>
+        <p class="footer-copy">Сделано с теплом и заботой о вашем уюте ✨</p>
+      </div>
     </div>
   </footer>
+
+  <!-- Cookie & Privacy Notice Banner -->
+  <aside class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Уведомление о файлах cookie и политике конфиденциальности" hidden>
+    <div class="cookie-banner-content">
+      <p>
+        Мы используем файлы cookie для корректной работы сайта и обрабатываем данные заявок в соответствии с
+        <a href="privacy.html">Политикой конфиденциальности</a>.
+      </p>
+      <button type="button" class="btn btn-sm btn-primary" id="cookie-accept-btn">Принять</button>
+    </div>
+  </aside>
 
   <script src="script.js"></script>
 </body>
