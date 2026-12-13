@@ -127,6 +127,96 @@ a {
   color: var(--honey-dark);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.menu-toggle:hover {
+  border-color: var(--honey);
+}
+
+.menu-toggle-bar {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.menu-toggle.is-open .menu-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.is-open .menu-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.is-open .menu-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile-menu {
+  border-top: 1px solid var(--border);
+  background: rgba(251, 247, 240, 0.98);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 36px rgba(72, 47, 18, 0.12);
+}
+
+.mobile-menu[hidden] {
+  display: none;
+}
+
+.mobile-menu-inner {
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 0 1.25rem;
+}
+
+.mobile-menu-inner a:not(.btn) {
+  padding: 0.8rem 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  transition: color 0.2s ease;
+}
+
+.mobile-menu-inner a:not(.btn):last-of-type {
+  border-bottom: 0;
+}
+
+.mobile-menu-inner a:not(.btn):hover {
+  color: var(--honey-dark);
+}
+
+.mobile-menu-cta {
+  margin-top: 0.85rem;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -978,9 +1068,20 @@ a {
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .nav {
     display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 700px) {
+  .header-cta {
+    padding: 0.5rem 0.95rem;
+    font-size: 0.84rem;
   }
 
   .hero {

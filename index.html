@@ -39,8 +39,32 @@
         <a href="#giftbox">Набор</a>
       </nav>
 
-      <a href="#order" class="btn btn-sm btn-primary header-cta">Заказать</a>
+      <div class="header-actions">
+        <a href="#order" class="btn btn-sm btn-primary header-cta">Заказать</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <span class="menu-toggle-bar" aria-hidden="true"></span>
+          <span class="menu-toggle-bar" aria-hidden="true"></span>
+          <span class="menu-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
+
+    <nav class="mobile-menu" id="mobile-nav" aria-label="Мобильная навигация" hidden>
+      <div class="container mobile-menu-inner">
+        <a href="#catalog">Свечи</a>
+        <a href="#audience">Кому подойдут</a>
+        <a href="#facts">Преимущества</a>
+        <a href="#giftbox">Набор</a>
+        <a href="#order" class="btn btn-primary btn-block mobile-menu-cta">Заказать свечи</a>
+      </div>
+    </nav>
   </header>
 
   <main>

@@ -4,10 +4,61 @@
 const TELEGRAM_USERNAME = '';
 
 document.addEventListener('DOMContentLoaded', () => {
+  initMobileMenu();
   initScrollAnimations();
   initOrderForm();
   initCookieBanner();
 });
+
+function initMobileMenu() {
+  const toggleBtn = document.getElementById('menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  const header = document.querySelector('.site-header');
+  if (!toggleBtn || !mobileNav) return;
+
+  const setOpen = (isOpen) => {
+    toggleBtn.classList.toggle('is-open', isOpen);
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    toggleBtn.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+    mobileNav.hidden = !isOpen;
+  };
+
+  toggleBtn.addEventListener('click', () => {
+    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setOpen(!isOpen);
+  });
+
+  // Close menu after clicking any navigation link
+  mobileNav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggleBtn.focus();
+    }
+  });
+
+  // Close when clicking outside the header
+  document.addEventListener('click', (event) => {
+    if (
+      toggleBtn.getAttribute('aria-expanded') === 'true' &&
+      header &&
+      !header.contains(event.target)
+    ) {
+      setOpen(false);
+    }
+  });
+
+  // Close if viewport is resized to desktop width
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768 && toggleBtn.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+    }
+  });
+}
 
 function initScrollAnimations() {
   const header = document.querySelector('.site-header');
