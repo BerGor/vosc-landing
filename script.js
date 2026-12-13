@@ -1,7 +1,7 @@
-// Укажите ваш ник в Telegram без @ (например, 'my_candles_shop'),
-// чтобы после нажатия «Оформить заказ» открывался чат с готовым текстом заявки.
-// Если оставить пустым, форма работает в демонстрационном режиме на странице.
-const TELEGRAM_USERNAME = 'gorKr87';
+// Укажите вашу почту (или защищённый ID из письма активации FormSubmit),
+// чтобы заявки с сайта приходили прямо на e-mail.
+// Пример: const ORDER_EMAIL = 'example@mail.ru';
+const ORDER_EMAIL = '';
 
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
@@ -191,10 +191,13 @@ function initOrderForm() {
     });
   });
 
-  // Handle order form submission with friendly validation
-  orderForm?.addEventListener('submit', (event) => {
+  // Handle order form submission with friendly validation and e-mail delivery via FormSubmit
+  orderForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!feedback) return;
+
+    const honey = document.getElementById('order-honey')?.value || '';
+    if (honey) return; // Honeypot anti-spam check
 
     const name = customerNameInput?.value.trim() || '';
     const contact = document.getElementById('contact')?.value.trim() || '';
@@ -218,38 +221,74 @@ function initOrderForm() {
 
     consentLabel?.classList.remove('is-invalid');
 
-    const cleanUsername = TELEGRAM_USERNAME.trim().replace(/^@/, '');
-
-    if (cleanUsername) {
-      const lines = [
-        'Здравствуйте! Хочу заказать свечи «Тёплая Вощина»:',
-        `• Товар: ${product}`,
-        `• Количество: ${quantity}`,
-        `• Имя: ${name}`,
-        `• Контакт: ${contact}`,
-      ];
-      if (wishes) {
-        lines.push(`• Пожелания: ${wishes}`);
-      }
-      const tgUrl = `https://t.me/${encodeURIComponent(cleanUsername)}?text=${encodeURIComponent(lines.join('\n'))}`;
-      window.open(tgUrl, '_blank', 'noopener,noreferrer');
-
-      feedback.textContent = `Спасибо, ${name}! Открываем чат с @${cleanUsername}… `;
-      const fallbackLink = document.createElement('a');
-      fallbackLink.href = tgUrl;
-      fallbackLink.target = '_blank';
-      fallbackLink.rel = 'noopener noreferrer';
-      fallbackLink.textContent = 'Нажмите сюда, если Telegram не открылся';
-      fallbackLink.style.textDecoration = 'underline';
-      feedback.appendChild(fallbackLink);
-    } else {
-      feedback.textContent = `Спасибо, ${name}! Заявка на «${product}» (${quantity} шт.) принята — скоро напишем вам по контакту ${contact}.`;
+    const targetEmail = ORDER_EMAIL.trim();
+    if (!targetEmail) {
+      feedback.textContent = `Спасибо, ${name}! Заявка на «${product}» (${quantity} шт.) принята в демо-режиме (укажите почту в ORDER_EMAIL в script.js для реальной отправки).`;
+      feedback.className = 'form-note is-success';
+      orderForm.reset();
+      if (productSelect) productSelect.value = product;
+      return;
     }
 
-    feedback.className = 'form-note is-success';
-    orderForm.reset();
-    if (productSelect) {
-      productSelect.value = product;
+    const submitBtn = orderForm.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn?.textContent || 'Оформить заказ';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправляем...';
+    }
+    feedback.textContent = 'Отправляем заявку...';
+    feedback.className = 'form-note';
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `Новая заявка: ${product} — Тёплая Вощина`,
+          _template: 'table',
+          _captcha: 'false',
+          Товар: product,
+          Количество: `${quantity} шт.`,
+          Имя: name,
+          Контакт: contact,
+          Пожелания: wishes || '—',
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      feedback.textContent = `Спасибо, ${name}! Заявка на «${product}» (${quantity} шт.) отправлена — скоро свяжемся с вами по контакту ${contact}.`;
+      feedback.className = 'form-note is-success';
+      orderForm.reset();
+      if (productSelect) {
+        productSelect.value = product;
+      }
+    } catch {
+      const subject = encodeURIComponent(`Заказ свечей «Тёплая Вощина»: ${product}`);
+      const body = encodeURIComponent(
+        `Товар: ${product}\nКоличество: ${quantity}\nИмя: ${name}\nКонтакт: ${contact}\nПожелания: ${wishes || '—'}`
+      );
+      feedback.textContent = 'Не удалось отправить автоматически. ';
+      if (targetEmail.includes('@')) {
+        const mailtoLink = document.createElement('a');
+        mailtoLink.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+        mailtoLink.textContent = 'Отправить заявку через почтовую программу';
+        mailtoLink.style.textDecoration = 'underline';
+        feedback.appendChild(mailtoLink);
+      } else {
+        feedback.textContent += 'Пожалуйста, попробуйте ещё раз чуть позже.';
+      }
+      feedback.className = 'form-note is-error';
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
     }
   });
 }
