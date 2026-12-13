@@ -1,7 +1,7 @@
 // Укажите вашу почту (или защищённый ID из письма активации FormSubmit),
 // чтобы заявки с сайта приходили прямо на e-mail.
 // Пример: const ORDER_EMAIL = 'example@mail.ru';
-const ORDER_EMAIL = '';
+const ORDER_EMAIL = 'gor_@bk.ru';
 
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
