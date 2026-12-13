@@ -1,7 +1,7 @@
 // Укажите ваш ник в Telegram без @ (например, 'my_candles_shop'),
 // чтобы после нажатия «Оформить заказ» открывался чат с готовым текстом заявки.
 // Если оставить пустым, форма работает в демонстрационном режиме на странице.
-const TELEGRAM_USERNAME = '@gorKr87';
+const TELEGRAM_USERNAME = 'gorKr87';
 
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
@@ -218,7 +218,9 @@ function initOrderForm() {
 
     consentLabel?.classList.remove('is-invalid');
 
-    if (TELEGRAM_USERNAME) {
+    const cleanUsername = TELEGRAM_USERNAME.trim().replace(/^@/, '');
+
+    if (cleanUsername) {
       const lines = [
         'Здравствуйте! Хочу заказать свечи «Тёплая Вощина»:',
         `• Товар: ${product}`,
@@ -229,9 +231,17 @@ function initOrderForm() {
       if (wishes) {
         lines.push(`• Пожелания: ${wishes}`);
       }
-      const tgUrl = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(lines.join('\n'))}`;
+      const tgUrl = `https://t.me/${encodeURIComponent(cleanUsername)}?text=${encodeURIComponent(lines.join('\n'))}`;
       window.open(tgUrl, '_blank', 'noopener,noreferrer');
-      feedback.textContent = `Спасибо, ${name}! Открываем Telegram для отправки заявки.`;
+
+      feedback.textContent = `Спасибо, ${name}! Открываем чат с @${cleanUsername}… `;
+      const fallbackLink = document.createElement('a');
+      fallbackLink.href = tgUrl;
+      fallbackLink.target = '_blank';
+      fallbackLink.rel = 'noopener noreferrer';
+      fallbackLink.textContent = 'Нажмите сюда, если Telegram не открылся';
+      fallbackLink.style.textDecoration = 'underline';
+      feedback.appendChild(fallbackLink);
     } else {
       feedback.textContent = `Спасибо, ${name}! Заявка на «${product}» (${quantity} шт.) принята — скоро напишем вам по контакту ${contact}.`;
     }
