@@ -1,7 +1,7 @@
 // Укажите ваш ник в Telegram без @ (например, 'my_candles_shop'),
 // чтобы после нажатия «Оформить заказ» открывался чат с готовым текстом заявки.
 // Если оставить пустым, форма работает в демонстрационном режиме на странице.
-const TELEGRAM_USERNAME = '';
+const TELEGRAM_USERNAME = '@gorKr87';
 
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
