@@ -1,0 +1,6 @@
+# Служебные и локальные файлы
+.antigravity/
+__MACOSX/
+.DS_Store
+Thumbs.db
+*.zip
