@@ -247,7 +247,7 @@ function initOrderForm() {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          _subject: `Новая заявка: ${product} — Тёплая Вощина`,
+          _subject: `Новая заявка: ${product} — Янтарица`,
           _template: 'table',
           _captcha: 'false',
           Товар: product,
@@ -269,7 +269,7 @@ function initOrderForm() {
         productSelect.value = product;
       }
     } catch {
-      const subject = encodeURIComponent(`Заказ свечей «Тёплая Вощина»: ${product}`);
+      const subject = encodeURIComponent(`Заказ свечей «Янтарица»: ${product}`);
       const body = encodeURIComponent(
         `Товар: ${product}\nКоличество: ${quantity}\nИмя: ${name}\nКонтакт: ${contact}\nПожелания: ${wishes || '—'}`
       );
