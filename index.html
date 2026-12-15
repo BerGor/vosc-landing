@@ -4,50 +4,64 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Янтарица — Природа света • Натуральные свечи ручной работы</title>
+  <title>Янтарица — Природа света • Натуральные вощеные свечи ручной работы</title>
   <meta name="description"
-    content="Свечи из 100% натуральной медовой вощины 13 см: классическая и с мелиссой. Живой огонь без химии, мягкий медовый аромат и подарочная крафт-упаковка." />
-  <meta name="theme-color" content="#fbf7f0" />
+    content="Свечи Янтарица из 100% натуральной медовой вощины ручной работы: янтарная классика, розовый мёд, зимняя хвоя, мелисса и подарочные крафт-наборы." />
+  <meta name="theme-color" content="#0F1115" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:title" content="Янтарица — Природа света • Натуральные свечи ручной работы" />
   <meta property="og:description"
-    content="Свечи из 100% натуральной медовой вощины 13 см: классическая и с мелиссой. Живой огонь без химии, мягкий медовый аромат и подарочная крафт-упаковка." />
-  <meta property="og:image" content="assets/gift-box.jpg" />
+    content="Живой огонь без химии, рельеф пчелиных сот, мягкий медовый аромат и готовая подарочная крафт-упаковка." />
+  <meta property="og:image" content="assets/candles-collection.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
+  <!-- Глобальное фоновое янтарное свечение -->
+  <div id="ambient-overlay" class="ambient-overlay" aria-hidden="true"></div>
+
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="На главную">
+      <a href="#top" class="brand" aria-label="Янтарица — на главную">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M16 3C16 3 12 7.2 12 10.2C12 12.4 13.8 14 16 14C18.2 14 20 12.4 20 10.2C20 7.2 16 3 16 3Z"
-              fill="#E39A27" />
-            <rect x="10" y="15" width="12" height="14" rx="2.5" fill="#D98A1E" />
-            <path d="M10 19H22M10 23H22M14 15V29M18 15V29" stroke="#FBF7F0" stroke-opacity="0.45" stroke-width="1" />
+          <svg viewBox="0 0 64 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 3C32 3 24.5 11.5 24.5 17.5C24.5 21.6 27.8 24.5 32 24.5C36.2 24.5 39.5 21.6 39.5 17.5C39.5 11.5 32 3 32 3ZM32 21C29.8 21 28.2 19.3 28.2 17.2C28.2 14.3 32 9.5 32 9.5C32 9.5 35.8 14.3 35.8 17.2C35.8 19.3 34.2 21 32 21Z" fill="#D4AF37"/>
+            <path d="M32 23.5C32 26 30.8 27.5 32 29.5" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M23 18.5L10 26V52L32 64.5L54 52V26L41 18.5" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="24" y="30" width="16" height="23" rx="3" stroke="#E2C07D" stroke-width="1.9"/>
+            <path d="M24 37.5H40M24 45H40" stroke="#D4AF37" stroke-width="1.4" stroke-opacity="0.75"/>
           </svg>
         </span>
-        <span class="brand-text">Янтарица - природа света</span>
+        <span class="brand-copy">
+          <span class="brand-text">Янтарица</span>
+          <span class="brand-sub">Природа света • Вощина</span>
+        </span>
       </a>
 
       <nav class="nav" aria-label="Основная навигация">
-        <a href="#catalog">Свечи</a>
+        <a href="#catalog">Коллекция</a>
         <a href="#audience">Кому подойдут</a>
-        <a href="#facts">Преимущества</a>
-        <a href="#giftbox">Набор</a>
+        <a href="#facts">О вощине</a>
+        <a href="#giftbox">Подарочный набор</a>
       </nav>
 
       <div class="header-actions">
+        <button id="evening-toggle" type="button" class="evening-btn" aria-pressed="false"
+          title="Переключить интенсивность тёплого вечернего свечения">
+          <span class="evening-dot" aria-hidden="true"></span>
+          <span class="evening-label-full">Вечернее свечение</span>
+        </button>
+
         <a href="#order" class="btn btn-sm btn-primary header-cta">Заказать</a>
+
         <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Открыть меню" aria-expanded="false"
           aria-controls="mobile-nav">
           <span class="menu-toggle-bar" aria-hidden="true"></span>
@@ -59,59 +73,51 @@
 
     <nav class="mobile-menu" id="mobile-nav" aria-label="Мобильная навигация" hidden>
       <div class="container mobile-menu-inner">
-        <a href="#catalog">Свечи</a>
+        <a href="#catalog">Коллекция свечей</a>
         <a href="#audience">Кому подойдут</a>
-        <a href="#facts">Преимущества</a>
-        <a href="#giftbox">Набор</a>
+        <a href="#facts">О натуральной вощине</a>
+        <a href="#giftbox">Подарочный набор</a>
         <a href="#order" class="btn btn-primary btn-block mobile-menu-cta">Заказать свечи</a>
       </div>
     </nav>
   </header>
 
   <main>
-    <!-- HERO: Яркое ЦП + Call to Action -->
-    <section class="hero">
+    <!-- HERO -->
+    <section class="hero honeycomb-bg">
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="eyebrow">
             <span class="dot" aria-hidden="true"></span>
-            100% натуральный пчелиный воск • Ручная работа
+            100% натуральный пчелиный воск • Ручная скрутка
           </div>
 
           <h1 class="hero-title">
-            Природа света: живой огонь и медовое тепло <span>без химии</span> — уют и чистый воздух в вашем
-            доме
+            Природа света: живой огонь и медовое тепло <span>без химии</span> — уют и чистый воздух в доме
           </h1>
 
           <p class="hero-subtitle">
-            Янтарица - свечи из 100% натуральной вощины ручной работы. Мягкое сияние, рельеф сот и тонкий природный
-            аромат для дома, где хочется отдыхать.
+            Свечи «Янтарица» скручиваются вручную из тонких листов пасечной вощины. При горении они наполняют вечер
+            мягким золотым сиянием, рельефом сот и естественным медовым шлейфом.
           </p>
 
           <div class="hero-actions">
-            <a href="#order" class="btn btn-lg btn-primary cta-pulse" id="hero-cta">
-              Заказать свечи
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
-            </a>
-            <a href="#catalog" class="btn btn-lg btn-ghost">Выбрать вариант</a>
+            <a href="#catalog" class="btn btn-lg btn-primary">Выбрать свечу</a>
+            <a href="#giftbox" class="btn btn-lg btn-ghost">Подарочные наборы</a>
           </div>
 
           <ul class="hero-badges">
             <li>
+              <strong>100%</strong>
+              <span>чистая пасечная вощина</span>
+            </li>
+            <li>
               <strong>13 см</strong>
-              <span>идеальная высота для вечера</span>
+              <span>ровное горение без копоти</span>
             </li>
             <li>
-              <strong>Без парафина</strong>
-              <span>выделяют полезные фитонциды</span>
-            </li>
-            <li>
-              <strong>Подарочный вид</strong>
-              <span>крафт-коробка и открытка</span>
+              <strong>0%</strong>
+              <span>парафина и синтетики</span>
             </li>
           </ul>
         </div>
@@ -119,88 +125,48 @@
         <div class="hero-visual">
           <div class="visual-card">
             <div class="glow-orb" aria-hidden="true"></div>
-            <svg class="hero-illustration" viewBox="0 0 460 480" fill="none" xmlns="http://www.w3.org/2000/svg"
-              role="img" aria-label="Две свечи из медовой вощины с живым огоньком и веточкой мелиссы">
-              <defs>
-                <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#FFD875" stop-opacity="0.75" />
-                  <stop offset="55%" stop-color="#F29E29" stop-opacity="0.22" />
-                  <stop offset="100%" stop-color="#F29E29" stop-opacity="0" />
-                </radialGradient>
-                <linearGradient id="waxGold" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#C87A19" />
-                  <stop offset="35%" stop-color="#EAA136" />
-                  <stop offset="70%" stop-color="#D98A1E" />
-                  <stop offset="100%" stop-color="#B56A11" />
-                </linearGradient>
-                <linearGradient id="waxAmber" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#B9731F" />
-                  <stop offset="40%" stop-color="#DC9532" />
-                  <stop offset="100%" stop-color="#9E5E12" />
-                </linearGradient>
-                <pattern id="honeycomb" width="16" height="14" patternUnits="userSpaceOnUse">
-                  <path d="M4 0L12 0L16 7L12 14L4 14L0 7Z" fill="none" stroke="#8F4F08" stroke-opacity="0.28"
-                    stroke-width="1" />
-                </pattern>
-              </defs>
-
-              <!-- Ceramic plate -->
-              <ellipse cx="230" cy="408" rx="165" ry="28" fill="#E9DEC9" />
-              <ellipse cx="230" cy="402" rx="150" ry="22" fill="#F6EFE2" stroke="#D8C8AE" stroke-width="1.5" />
-
-              <!-- Flame aura -->
-              <circle cx="176" cy="112" r="92" fill="url(#flameGlow)" class="pulse-aura" />
-
-              <!-- Candle 1: Classic Honey (tall, lit) -->
-              <g>
-                <rect x="136" y="150" width="80" height="248" rx="8" fill="url(#waxGold)" />
-                <rect x="136" y="150" width="80" height="248" rx="8" fill="url(#honeycomb)" />
-                <!-- Top wax rim -->
-                <ellipse cx="176" cy="150" rx="40" ry="9" fill="#F4B856" />
-                <ellipse cx="176" cy="150" rx="26" ry="5" fill="#D5821A" />
-                <!-- Wick -->
-                <path d="M176 150V134" stroke="#3B2B1C" stroke-width="3" stroke-linecap="round" />
-                <!-- Flame -->
-                <g class="candle-flame">
-                  <path
-                    d="M176 78C176 78 158 106 158 121C158 131.5 166 139 176 139C186 139 194 131.5 194 121C194 106 176 78 176 78Z"
-                    fill="#FF9E1B" />
-                  <path
-                    d="M176 94C176 94 165 111 165 122C165 128.5 170 134 176 134C182 134 187 128.5 187 122C187 111 176 94 176 94Z"
-                    fill="#FFE680" />
-                </g>
-              </g>
-
-              <!-- Candle 2: Melissa herb candle -->
-              <g>
-                <rect x="244" y="182" width="76" height="218" rx="8" fill="url(#waxAmber)" />
-                <rect x="244" y="182" width="76" height="218" rx="8" fill="url(#honeycomb)" />
-                <!-- Dried melissa specks -->
-                <circle cx="264" cy="240" r="2.2" fill="#4E6B3C" fill-opacity="0.7" />
-                <circle cx="292" cy="272" r="2.6" fill="#4E6B3C" fill-opacity="0.7" />
-                <circle cx="275" cy="316" r="2" fill="#4E6B3C" fill-opacity="0.65" />
-                <circle cx="301" cy="222" r="1.8" fill="#4E6B3C" fill-opacity="0.7" />
-                <circle cx="258" cy="348" r="2.4" fill="#4E6B3C" fill-opacity="0.65" />
-                <!-- Top wax rim -->
-                <ellipse cx="282" cy="182" rx="38" ry="8" fill="#E8AA4D" />
-                <!-- Wick -->
-                <path d="M282 182V168" stroke="#4D3B2A" stroke-width="2.5" stroke-linecap="round" />
-              </g>
-
-              <!-- Melissa sprig -->
-              <g>
-                <path d="M295 406C318 395 344 374 366 346" stroke="#5A7247" stroke-width="2.5" stroke-linecap="round" />
-                <path d="M332 380C325 366 334 352 349 354C352 369 343 380 332 380Z" fill="#6F8C58" />
-                <path d="M350 364C358 352 374 353 377 367C365 375 352 372 350 364Z" fill="#5A7247" />
-                <path d="M362 349C359 334 372 322 384 331C382 344 371 352 362 349Z" fill="#7D9B64" />
-              </g>
+            <svg class="corner-hex" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <polygon points="50,5 88,27 88,72 50,95 12,72 12,27" stroke="currentColor" stroke-width="1.2"/>
+              <polygon points="50,20 75,35 75,65 50,80 25,65 25,35" stroke="currentColor" stroke-width="0.9"/>
             </svg>
 
+            <div class="hero-photo-frame">
+              <img id="hero-main-photo" src="assets/candles-collection.jpg"
+                alt="Коллекция горящих вощеных свечей Янтарица рядом с подарочными крафт-коробками" />
+            </div>
+
+            <div class="hero-thumbs" role="group" aria-label="Галерея коллекции свечей">
+              <button type="button" class="hero-thumb is-active"
+                data-src="assets/candles-collection.jpg"
+                data-caption="Коллекция «Янтарица» • Свечи ручной скрутки и подарочные крафт-наборы"
+                aria-label="Показать коллекцию свечей">
+                <img src="assets/candles-collection.jpg" alt="Коллекция свечей" />
+              </button>
+              <button type="button" class="hero-thumb"
+                data-src="assets/candle-amber.jpg"
+                data-caption="Классическая янтарная вощина (13 см) • Тёплый аромат мёда и прополиса"
+                aria-label="Показать янтарную свечу">
+                <img src="assets/candle-amber.jpg" alt="Янтарная свеча" />
+              </button>
+              <button type="button" class="hero-thumb"
+                data-src="assets/candle-pink.jpg"
+                data-caption="Нежный розовый мёд (13 см) • Мягкое свечение для вечернего релакса"
+                aria-label="Показать розовую свечу">
+                <img src="assets/candle-pink.jpg" alt="Розовая свеча" />
+              </button>
+              <button type="button" class="hero-thumb"
+                data-src="assets/candle-tree.jpg"
+                data-caption="Зимняя хвоя (13 см) • Голубая вощина с золотистой ёлочкой ручной работы"
+                aria-label="Показать зимнюю свечу с ёлочкой">
+                <img src="assets/candle-tree.jpg" alt="Свеча с ёлочкой" />
+              </button>
+            </div>
+
             <div class="floating-note">
-              <span class="floating-icon" aria-hidden="true">✨</span>
+              <span class="floating-dot" aria-hidden="true"></span>
               <div>
                 <strong>Живой огонь без копоти</strong>
-                <span>горит дольше парафина и не «плачет»</span>
+                <span id="hero-photo-caption">Коллекция «Янтарица» • Свечи ручной скрутки и подарочные крафт-наборы</span>
               </div>
             </div>
           </div>
@@ -208,105 +174,213 @@
       </div>
     </section>
 
-    <!-- CATALOG: Что внутри (2 варианта свечей 13 см) -->
-    <section class="section section-sand" id="catalog">
+    <!-- CATALOG -->
+    <section class="section" id="catalog">
       <div class="container">
-        <div class="section-head">
-          <span class="section-tag">Что внутри</span>
-          <h2>Два тёплых характера в каждой свече</h2>
-          <p>Высота каждой свечи — <strong>13 см</strong>. Это идеальный формат для уютного вечера, чтения книги или
-            атмосферного ужина.</p>
+        <div class="section-head-split">
+          <div class="section-copy">
+            <span class="section-tag">Ручная работа • 13 см</span>
+            <h2>Коллекция вощеных свечей и наборов</h2>
+            <p>Выберите свечу для вечернего ритуала или готовый подарочный сет в крафт-упаковке с открыткой.</p>
+          </div>
+
+          <div class="filter-bar" id="filter-buttons" role="tablist" aria-label="Фильтр коллекции">
+            <button type="button" class="filter-btn is-active" data-filter="all">Все</button>
+            <button type="button" class="filter-btn" data-filter="cozy">Медовый уют</button>
+            <button type="button" class="filter-btn" data-filter="relax">Вечерний релакс</button>
+            <button type="button" class="filter-btn" data-filter="gift">Подарочные наборы</button>
+          </div>
         </div>
 
-        <div class="cards-2">
-          <article class="product-card">
-            <div class="product-badge">Хит уюта</div>
-            <div class="product-icon" aria-hidden="true">🍯</div>
+        <div class="cards-3" id="products-grid">
+          <article class="product-card" data-category="cozy" data-id="amber">
+            <div class="product-top">
+              <span class="product-badge">Хит уюта</span>
+              <span class="product-burn">до 22 ч горения</span>
+            </div>
+            <div class="product-media">
+              <img src="assets/candle-amber.jpg" alt="Классическая янтарная свеча из медовой вощины 13 см" loading="lazy" />
+            </div>
             <h3>Классическая медовая вощина</h3>
-            <p class="product-desc">
-              Мягко согревает и создаёт ощущение настоящего домашнего уюта. Наполняет комнату тонким сладковатым
-              ароматом солнца, пасеки и прополиса — без единой капли искусственных отдушек.
-            </p>
-            <ul class="product-meta">
-              <li>Высота: 13 см</li>
-              <li>Состав: 100% пчелиный воск</li>
-              <li>Аромат: натуральный мёд и прополис</li>
-            </ul>
-            <button type="button" class="btn btn-primary btn-block select-product-btn"
-              data-product="Классическая медовая вощина (13 см)">
-              Выбрать классическую
-            </button>
+            <p class="product-desc">Натуральный золотистый пасечный воск с тёплым ароматом солнца, сот и прополиса без отдушек.</p>
+            <div class="product-meta">
+              <span class="product-price">790 ₽</span>
+              <span>Высота 13 см • 100% воск</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="amber">Подробнее</button>
+              <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="Классическая медовая вощина (13 см)">Заказать</button>
+            </div>
           </article>
 
-          <article class="product-card product-card-herb">
-            <div class="product-badge badge-sage">Антистресс</div>
-            <div class="product-icon" aria-hidden="true">🌿</div>
-            <h3>Вощина с добавлением мелиссы</h3>
-            <p class="product-desc">
-              Нежный травяной акцент, который помогает замедлиться, снять напряжение долгого дня и настроиться на
-              спокойный отдых. Идеально для вечерних ритуалов и тишины.
-            </p>
-            <ul class="product-meta">
-              <li>Высота: 13 см</li>
-              <li>Состав: пчелиный воск и сушёная мелисса</li>
-              <li>Аромат: тёплый мёд с травяной свежестью</li>
-            </ul>
-            <button type="button" class="btn btn-primary btn-block select-product-btn"
-              data-product="Вощина с мелиссой (13 см)">
-              Выбрать с мелиссой
-            </button>
+          <article class="product-card" data-category="relax" data-id="pink">
+            <div class="product-top">
+              <span class="product-badge">Вечерний релакс</span>
+              <span class="product-burn">до 22 ч горения</span>
+            </div>
+            <div class="product-media">
+              <img src="assets/candle-pink.jpg" alt="Пудрово-розовая свеча из вощины 13 см" loading="lazy" />
+            </div>
+            <h3>Нежный розовый мёд</h3>
+            <p class="product-desc">Деликатный пудровый оттенок натуральной вощины и мягкое тёплое пламя для уютного отдыха.</p>
+            <div class="product-meta">
+              <span class="product-price">850 ₽</span>
+              <span>Высота 13 см • Хлопок</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="pink">Подробнее</button>
+              <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="Нежный розовый мёд (13 см)">Заказать</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="cozy" data-id="tree">
+            <div class="product-top">
+              <span class="product-badge">Особая серия</span>
+              <span class="product-burn">до 24 ч горения</span>
+            </div>
+            <div class="product-media">
+              <img src="assets/candle-tree.jpg" alt="Свеча Зимняя хвоя с золотистой ёлочкой из вощины" loading="lazy" />
+            </div>
+            <h3>Зимняя хвоя с ёлочкой</h3>
+            <p class="product-desc">Голубовато-хвойная вощина с объёмной аппликацией золотистой ёлочки ручной работы.</p>
+            <div class="product-meta">
+              <span class="product-price">950 ₽</span>
+              <span>Высота 13 см • Ручной декор</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="tree">Подробнее</button>
+              <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="Зимняя хвоя с ёлочкой (13 см)">Заказать</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="relax" data-id="melissa">
+            <div class="product-top">
+              <span class="product-badge">Антистресс</span>
+              <span class="product-burn">2 × 22 ч горения</span>
+            </div>
+            <div class="product-media">
+              <img src="assets/gift-box.jpg" alt="Набор свечей Классическая и Вощина с мелиссой в крафт-коробке" loading="lazy" />
+            </div>
+            <h3>Дуэт «Классика и Мелисса»</h3>
+            <p class="product-desc">Классическая свеча и вощина с сушёной мелиссой в крафт-боксе для спокойствия и снятия усталости.</p>
+            <div class="product-meta">
+              <span class="product-price">1 690 ₽</span>
+              <span>2 свечи 13 см + открытка</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="melissa">Подробнее</button>
+              <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="Подарочный набор (Классическая + Мелисса)">Заказать</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="gift" data-id="giftset">
+            <div class="product-top">
+              <span class="product-badge">Готовый подарок</span>
+              <span class="product-burn">2 × 22 ч горения</span>
+            </div>
+            <div class="product-media">
+              <img src="assets/candle-giftset.jpg" alt="Подарочный набор вощеных свечей в крафт-коробке с окошком" loading="lazy" />
+            </div>
+            <h3>Подарочный сет «Зимний уют»</h3>
+            <p class="product-desc">Две фактурные свечи из цветной пасечной вощины, перевязанные джутом с авторской открыткой.</p>
+            <div class="product-meta">
+              <span class="product-price">1 790 ₽</span>
+              <span>Крафт-бокс с окошком</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="giftset">Подробнее</button>
+              <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="Подарочный сет «Зимний уют» (2 свечи)">Заказать</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="gift" data-id="trio">
+            <div class="product-top">
+              <span class="product-badge">Премиум-трио</span>
+              <span class="product-burn">до 68 ч суммарно</span>
+            </div>
+            <div class="product-media">
+              <img src="assets/candles-collection.jpg" alt="Коллекционный набор Трио Янтарица из трёх свечей" loading="lazy" />
+            </div>
+            <h3>Коллекционное трио «Янтарица»</h3>
+            <p class="product-desc">Янтарная классика, розовый мёд и «Зимняя хвоя» с праздничным оформлением и памяткой по уходу.</p>
+            <div class="product-meta">
+              <span class="product-price">2 490 ₽</span>
+              <span>3 свечи 13 см • Подарочный сет</span>
+            </div>
+            <div class="product-actions">
+              <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="trio">Подробнее</button>
+              <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="Коллекционное трио «Янтарица» (3 свечи)">Заказать</button>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- AUDIENCE: Кому подходят свечи -->
-    <section class="section" id="audience">
+    <!-- AUDIENCE -->
+    <section class="section section-surface honeycomb-bg" id="audience">
       <div class="container">
         <div class="section-head">
           <span class="section-tag">Для каждого</span>
           <h2>Кому подходят свечи из вощины?</h2>
-          <p>Идеальный способ порадовать себя после насыщенной недели или подарить кому-то частичку тепла и заботы.</p>
+          <p>Идеальный способ порадовать себя после насыщенной недели или подарить близким частичку живого тепла.</p>
         </div>
 
         <div class="cards-4">
           <article class="info-card">
-            <div class="info-icon" aria-hidden="true">🌱</div>
+            <div class="info-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <polygon points="12,2 20,6.5 20,17.5 12,22 4,17.5 4,6.5"/>
+                <polygon points="12,7 16,9.5 16,14.5 12,17 8,14.5 8,9.5"/>
+              </svg>
+            </div>
             <h3>Ценителям экологии и здоровья</h3>
-            <p>100% натуральный пчелиный воск без парафина, красителей и синтетических отдушек. Фитонциды обеззараживают
-              воздух и не вызывают аллергии — безопасно для детей и животных.</p>
+            <p>100% натуральный пчелиный воск без парафина и синтетики. Природные фитонциды мягко очищают воздух и безопасны для дома.</p>
           </article>
 
           <article class="info-card">
-            <div class="info-icon" aria-hidden="true">🕯️</div>
+            <div class="info-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 3c0 0-4 4.5-4 7.5a4 4 0 0 0 8 0C16 7.5 12 3 12 3z"/>
+                <path d="M12 14.5V21" stroke-linecap="round"/>
+                <path d="M8 21h8" stroke-linecap="round"/>
+              </svg>
+            </div>
             <h3>Любителям уюта и атмосферы</h3>
-            <p>Тепло пасеки в вашем доме. Свечи из вощины горят дольше обычных, мягко потрескивают и наполняют комнату
-              тонким, естественным ароматом мёда и прополиса.</p>
+            <p>Тепло пасеки в вашем доме: свечи горят ровно, тихо потрескивают хлопковым фитилём и дарят тонкий медовый шлейф.</p>
           </article>
 
           <article class="info-card">
-            <div class="info-icon" aria-hidden="true">🎁</div>
+            <div class="info-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <rect x="3" y="8" width="18" height="13" rx="2"/>
+                <path d="M12 8v13M3 12h18"/>
+                <path d="M12 8c-2 0-4-1.2-4-2.8S9.8 3 11.2 4.4L12 8zm0 0c2 0 4-1.2 4-2.8S14.2 3 12.8 4.4L12 8z"/>
+              </svg>
+            </div>
             <h3>Тем, кто ищет подарок с душой</h3>
-            <p>Каждая свеча скручена вручную с сохранением природной текстуры пчелиных сот. Эстетичный декор, который
-              уже упакован и не требует лишних хлопот.</p>
+            <p>Каждая свеча скручена вручную с сохранением текстуры сот и уже оформлена в крафт-коробку с джутом и открыткой.</p>
           </article>
 
           <article class="info-card">
-            <div class="info-icon" aria-hidden="true">✨</div>
-            <h3>Практикам и для медитаций</h3>
-            <p>Живой огонь и сила природы для ваших ритуалов, медитаций и очистки пространства. Натуральный воск
-              помогает замедлиться и восстановить внутренний баланс.</p>
+            <div class="info-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+              </svg>
+            </div>
+            <h3>Для вечернего отдыха и медитаций</h3>
+            <p>Живой золотистый огонь и аромат мёда с травами помогают замедлиться, снять напряжение и восстановить баланс.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- FACTS: Конкретные факты -->
-    <section class="section section-sand" id="facts">
+    <!-- FACTS -->
+    <section class="section" id="facts">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">Почему вощина</span>
+          <span class="section-tag">Философия Янтарицы</span>
           <h2>4 факта о натуральном пчелином воске</h2>
+          <p>Только отборная пасечная вощина без промышленной химии — чистота природы в каждой соте.</p>
         </div>
 
         <div class="facts-grid">
@@ -314,7 +388,7 @@
             <span class="fact-num">01</span>
             <div>
               <h3>Естественный медовый аромат</h3>
-              <p>Не нужно добавлять искусственные ароматизаторы — свеча пахнет сама по себе даже в незажжённом виде.</p>
+              <p>Не нужны искусственные ароматизаторы — свеча источает тёплый аромат мёда и прополиса даже незажжённой.</p>
             </div>
           </div>
 
@@ -322,105 +396,103 @@
             <span class="fact-num">02</span>
             <div>
               <h3>Польза для микроклимата</h3>
-              <p>При горении пчелиного воска выделяются отрицательные ионы, которые очищают воздух от пыли и
-                нейтрализуют неприятные запахи.</p>
+              <p>При горении пчелиного воска выделяются отрицательные ионы, очищающие воздух от пыли и посторонних запахов.</p>
             </div>
           </div>
 
           <div class="fact-item">
             <span class="fact-num">03</span>
             <div>
-              <h3>Экономичность и чистота</h3>
-              <p>Свечи из качественной вощины не коптят, не «плачут» (воск прогорает равномерно внутри сотовой
-                структуры) и горят дольше парафиновых аналогов.</p>
+              <h3>Чистое и долгое горение</h3>
+              <p>Качественная вощина с небелёным хлопковым фитилём не коптит, прогорает равномерно и служит дольше парафина.</p>
             </div>
           </div>
 
           <div class="fact-item">
             <span class="fact-num">04</span>
             <div>
-              <h3>Тактильная эстетика</h3>
-              <p>Рельефный рисунок сот красиво смотрится в любом интерьере — от сканди до бохо — и очень приятен на
-                ощупь.</p>
+              <h3>Тактильная эстетика сот</h3>
+              <p>Природный рельеф пчелиных сот благородно смотрится в вечернем интерьере и дарит особое тактильное тепло.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- GIFT BOX + SAFETY GUIDE: Что входит в набор -->
-    <section class="section" id="giftbox">
+    <!-- GIFT BOX + CARE GUIDE -->
+    <section class="section section-surface" id="giftbox">
       <div class="container gift-grid">
         <div class="gift-box-card">
           <span class="section-tag">Готовый подарок</span>
-          <h2>Что входит в набор</h2>
+          <h2>Что входит в подарочный набор</h2>
           <p class="gift-lead">
-            Вам не придётся искать пакет или ленту — свечи приезжают в готовой уютной упаковке, которую приятно дарить и
-            открывать самому.
+            Вам не придётся искать упаковку или ленту — свечи приезжают в продуманном оформлении, которое приятно дарить и открывать самому.
           </p>
           <ul class="gift-list">
             <li>
               <span class="check" aria-hidden="true">✓</span>
-              <span><strong>Крафт-коробка с окошком</strong> — видно фактуру пчелиных сот</span>
+              <span><strong>Крафт-коробка с окошком</strong> — сразу видна живая фактура пчелиных сот</span>
             </li>
             <li>
               <span class="check" aria-hidden="true">✓</span>
-              <span><strong>Бумажный наполнитель</strong> — бережная защита при доставке</span>
+              <span><strong>Бумажный наполнитель</strong> — бережная защита свечей при доставке</span>
             </li>
             <li>
               <span class="check" aria-hidden="true">✓</span>
-              <span><strong>Перевязка натуральным джутом</strong> — тёплый природный акцент</span>
+              <span><strong>Перевязка натуральным джутом</strong> — тёплый ремесленный акцент</span>
             </li>
             <li>
               <span class="check" aria-hidden="true">✓</span>
-              <span><strong>Открытка в подарок</strong> и памятка по безопасному горению внутри</span>
+              <span><strong>Авторская открытка</strong> и памятка по безопасному горению внутри каждого набора</span>
             </li>
           </ul>
-          <a href="#order" class="btn btn-primary select-product-btn"
-            data-product="Подарочный набор (Классическая + Мелисса)">
+          <a href="#order" class="btn btn-lg btn-primary select-product-btn"
+            data-product="Подарочный сет «Зимний уют» (2 свечи)">
             Заказать подарочный набор
           </a>
         </div>
 
         <div class="gift-side">
-          <figure class="gift-photo-wrap">
-            <img src="assets/gift-box.jpg"
-              alt="Подарочный набор свечей из вощины в крафт-коробке с окошком, перевязанной джутом, с открыткой"
-              loading="lazy" />
-          </figure>
+          <div class="gift-photos-duo">
+            <figure class="gift-photo-wrap">
+              <img src="assets/candle-giftset.jpg"
+                alt="Подарочные крафт-коробки с цветными свечами из вощины, джутом и открыткой" loading="lazy" />
+            </figure>
+            <figure class="gift-photo-wrap">
+              <img src="assets/gift-box.jpg"
+                alt="Открытый подарочный набор: классическая свеча и вощина с мелиссой" loading="lazy" />
+            </figure>
+          </div>
 
           <aside class="care-card" aria-label="Памятка по безопасному горению">
             <div class="care-header">
-              <span aria-hidden="true">📜</span>
+              <span aria-hidden="true">✦</span>
               <h3>Памятка по горению</h3>
             </div>
-            <p class="care-intro">Эту короткую памятку мы вкладываем в каждую коробку вместе с открыткой:</p>
+            <p class="care-intro">Эту памятку мы вкладываем в каждую коробку вместе с открыткой:</p>
             <ol class="care-steps">
-              <li>Ставьте свечу на устойчивый несгораемый подсвечник или керамическое блюдце, вдали от сквозняков.</li>
-              <li>Перед каждым зажиганием подрезайте фитиль до 4–5 мм — так пламя будет ровным и без копоти.</li>
-              <li>Если в свече есть травы (мелисса), не оставляйте её без присмотра, чтобы листочки мягко тлели внутри
-                воска.</li>
-              <li>Не задувайте свечу, а накройте колпачком или аккуратно притушите — так сохранится чистый аромат мёда.
-              </li>
+              <li>Ставьте свечу на устойчивый несгораемый подсвечник или керамическое блюдце вдали от сквозняков.</li>
+              <li>Перед каждым зажиганием подрезайте фитиль до 4–5 мм — пламя будет ровным и спокойным.</li>
+              <li>Свечи с травами (мелиссой) и декором не оставляйте без присмотра во время горения.</li>
+              <li>Гасите пламя колпачком или притушиванием фитиля — так в комнате сохранится чистый медовый аромат.</li>
             </ol>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- ORDER / CALL TO ACTION -->
-    <section class="section section-cta" id="order">
+    <!-- ORDER -->
+    <section class="section section-cta honeycomb-bg" id="order">
       <div class="container order-wrap">
         <div class="order-info">
           <span class="section-tag">Индивидуальный подход</span>
-          <h2>Закажите свечи с душой — сделаем всё под ваши желания</h2>
+          <h2>Закажите свечи с душой — соберём под ваши пожелания</h2>
           <p>
-            Оставьте заявку здесь или напишите в личные сообщения. Подберём нужное количество свечей, подпишем открытку
-            от вашего имени и бережно соберём набор.
+            Оставьте заявку на сайте: мы подберём нужное сочетание свечей, подпишем открытку от вашего имени и бережно упакуем заказ.
           </p>
           <div class="order-highlight">
-            <strong>Вы у себя одни — берегите себя, пожалуйста 💛</strong>
-            <span>Отвечаем быстро и с заботой о каждой детали заказа.</span>
+            <strong>Вы у себя одни — берегите свой вечерний уют ✦</strong>
+            <span>Отвечаем быстро и с вниманием к каждой детали заказа.</span>
           </div>
         </div>
 
@@ -428,18 +500,21 @@
           <input type="text" name="_honey" id="order-honey" style="display: none" tabindex="-1" autocomplete="off"
             aria-hidden="true" />
           <div class="form-group">
-            <label for="product-select">Какую свечу или набор хотите?</label>
+            <label for="product-select">Свеча или подарочный набор</label>
             <select id="product-select" name="product">
-              <option value="Классическая медовая вощина (13 см)">Классическая медовая вощина (13 см)</option>
-              <option value="Вощина с мелиссой (13 см)">Вощина с мелиссой (13 см)</option>
-              <option value="Подарочный набор (Классическая + Мелисса)">Подарочный набор (Классическая + Мелисса)
-              </option>
+              <option value="Классическая медовая вощина (13 см)">Классическая медовая вощина (13 см) — 790 ₽</option>
+              <option value="Нежный розовый мёд (13 см)">Нежный розовый мёд (13 см) — 850 ₽</option>
+              <option value="Зимняя хвоя с ёлочкой (13 см)">Зимняя хвоя с ёлочкой (13 см) — 950 ₽</option>
+              <option value="Вощина с мелиссой (13 см)">Вощина с мелиссой (13 см) — 850 ₽</option>
+              <option value="Подарочный набор (Классическая + Мелисса)">Дуэт «Классика и Мелисса» (2 свечи) — 1 690 ₽</option>
+              <option value="Подарочный сет «Зимний уют» (2 свечи)">Подарочный сет «Зимний уют» (2 свечи) — 1 790 ₽</option>
+              <option value="Коллекционное трио «Янтарица» (3 свечи)">Коллекционное трио «Янтарица» (3 свечи) — 2 490 ₽</option>
             </select>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label for="quantity">Количество (шт. / наборов)</label>
+              <label for="quantity">Количество</label>
               <input type="number" id="quantity" name="quantity" min="1" max="50" value="1" required />
             </div>
             <div class="form-group">
@@ -449,30 +524,25 @@
           </div>
 
           <div class="form-group">
-            <label for="contact">Телефон, e-mail или ник в Telegram</label>
-            <input type="text" id="contact" name="contact" placeholder="@username, email или +7 (999) 000-00-00"
-              required />
+            <label for="contact">Телефон, e-mail или Telegram</label>
+            <input type="text" id="contact" name="contact" placeholder="@username, email или +7 (999) 000-00-00" required />
           </div>
 
           <div class="form-group">
-            <label for="wishes">Пожелания к заказу или текст для открытки</label>
+            <label for="wishes">Пожелания или текст для открытки</label>
             <textarea id="wishes" name="wishes" rows="3"
-              placeholder="Например: в подарок маме, подпишите открытку «С теплом»"></textarea>
+              placeholder="Например: в подарок, подпишите открытку «С теплом и светом»"></textarea>
           </div>
 
           <label class="form-consent" id="consent-label">
             <input type="checkbox" id="privacy-consent" name="consent" required />
             <span>
-              Я ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a> и
-              даю
+              Я ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a> и даю
               <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.
             </span>
           </label>
 
-          <button type="submit" class="btn btn-lg btn-primary btn-block">
-            Оформить заказ
-          </button>
-
+          <button type="submit" class="btn btn-lg btn-primary btn-block">Оформить заказ</button>
           <p class="form-note" id="form-feedback" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -482,18 +552,53 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <strong>Янтарица</strong>
-        <span>Натуральные свечи из медовой вощины ручной работы</span>
+        <strong>Янтарица — Природа света</strong>
+        <span>Натуральные свечи из медовой вощины ручной работы • 100% пчелиный воск</span>
       </div>
       <div class="footer-meta">
         <div class="footer-links">
           <a href="privacy.html">Политика конфиденциальности</a>
           <a href="consent.html">Согласие на обработку ПДн</a>
         </div>
-        <p class="footer-copy">Сделано с теплом и заботой о вашем уюте ✨</p>
+        <p class="footer-copy">© 2026 «Янтарица» • Сделано с теплом и заботой о вашем уюте</p>
       </div>
     </div>
   </footer>
+
+  <!-- Модальное окно «Подробнее о свече» -->
+  <div id="product-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="close-modal-btn" aria-label="Закрыть окно">✕</button>
+      <div class="modal-grid">
+        <div class="modal-photo">
+          <img id="modal-img" src="assets/candle-amber.jpg" alt="" />
+        </div>
+        <div>
+          <span id="modal-category" class="section-tag"></span>
+          <h3 id="modal-title" class="modal-title"></h3>
+          <div class="modal-pills">
+            <span id="modal-burn" class="modal-pill"></span>
+            <span id="modal-size" class="modal-pill"></span>
+          </div>
+          <p id="modal-composition" class="modal-text"></p>
+          <div class="modal-tip-box">
+            <strong>Рекомендации по горению</strong>
+            <span id="modal-tips"></span>
+          </div>
+          <div class="modal-footer">
+            <span id="modal-price" class="product-price"></span>
+            <button type="button" class="btn btn-primary" id="modal-order-btn">Выбрать и заказать</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление -->
+  <div id="toast-notification" class="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toast-message"></span>
+  </div>
 
   <!-- Cookie & Privacy Notice Banner -->
   <aside class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite"

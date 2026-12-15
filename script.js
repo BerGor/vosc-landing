@@ -5,6 +5,10 @@ const ORDER_EMAIL = 'gor_@bk.ru';
 
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
+  initEveningGlow();
+  initHeroGallery();
+  initCatalogFilter();
+  initProductModal();
   initScrollAnimations();
   initOrderForm();
   initCookieBanner();
@@ -54,7 +58,7 @@ function initMobileMenu() {
 
   // Close if viewport is resized to desktop width
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 768 && toggleBtn.getAttribute('aria-expanded') === 'true') {
+    if (window.innerWidth > 980 && toggleBtn.getAttribute('aria-expanded') === 'true') {
       setOpen(false);
     }
   });
@@ -101,8 +105,8 @@ function initScrollAnimations() {
   const groups = [
     { selector: '.hero-content', variant: '', stagger: 0 },
     { selector: '.hero-visual', variant: 'reveal-scale', baseDelay: 120, stagger: 0 },
-    { selector: '.section-head', variant: '', stagger: 0 },
-    { selector: '.product-card', variant: 'reveal-scale', stagger: 120 },
+    { selector: '.section-head, .section-head-split', variant: '', stagger: 0 },
+    { selector: '.product-card', variant: 'reveal-scale', stagger: 90 },
     { selector: '.info-card', variant: '', stagger: 90 },
     { selector: '.fact-item', variant: '', stagger: 100 },
     { selector: '.gift-box-card', variant: 'reveal-left', stagger: 0 },
@@ -328,3 +332,190 @@ function initCookieBanner() {
   });
 }
 
+
+let toastTimer;
+function showToast(message) {
+  const toast = document.getElementById('toast-notification');
+  const msgEl = document.getElementById('toast-message');
+  if (!toast || !msgEl) return;
+
+  msgEl.textContent = message;
+  toast.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('is-visible');
+  }, 2600);
+}
+
+function initEveningGlow() {
+  const toggleBtn = document.getElementById('evening-toggle');
+  if (!toggleBtn) return;
+
+  toggleBtn.addEventListener('click', () => {
+    const isBoosted = document.body.classList.toggle('evening-boost');
+    toggleBtn.setAttribute('aria-pressed', String(isBoosted));
+    showToast(isBoosted ? 'Вечерний режим свечения усилен' : 'Стандартное освещение страницы');
+  });
+}
+
+function initHeroGallery() {
+  const mainPhoto = document.getElementById('hero-main-photo');
+  const captionEl = document.getElementById('hero-photo-caption');
+  const thumbs = document.querySelectorAll('.hero-thumb');
+  if (!mainPhoto || !thumbs.length) return;
+
+  thumbs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const src = btn.getAttribute('data-src');
+      const caption = btn.getAttribute('data-caption');
+      if (!src) return;
+
+      mainPhoto.src = src;
+      if (caption && captionEl) {
+        captionEl.textContent = caption;
+      }
+      thumbs.forEach((t) => t.classList.remove('is-active'));
+      btn.classList.add('is-active');
+    });
+  });
+}
+
+function initCatalogFilter() {
+  const filterWrap = document.getElementById('filter-buttons');
+  const cards = document.querySelectorAll('#products-grid .product-card');
+  if (!filterWrap || !cards.length) return;
+
+  filterWrap.addEventListener('click', (event) => {
+    const btn = event.target.closest('.filter-btn');
+    if (!btn) return;
+
+    const filter = btn.getAttribute('data-filter') || 'all';
+    filterWrap.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+
+    cards.forEach((card) => {
+      const cat = card.getAttribute('data-category');
+      card.hidden = filter !== 'all' && cat !== filter;
+    });
+  });
+}
+
+const PRODUCT_DETAILS = {
+  amber: {
+    category: 'Медовый уют',
+    title: 'Классическая медовая вощина',
+    burn: 'до 22 часов горения',
+    size: 'Высота 13 см • 100% воск',
+    price: '790 ₽',
+    img: 'assets/candle-amber.jpg',
+    selectValue: 'Классическая медовая вощина (13 см)',
+    composition: '100% натуральная пасечная вощина первого отжима и плетёный фитиль из небелёного хлопка. Источает тёплый аромат мёда и прополиса без синтетических отдушек.',
+    tips: 'Подрезайте фитиль до 4–5 мм перед каждым зажиганием и ставьте свечу на керамическое блюдце вдали от сквозняков.',
+  },
+  pink: {
+    category: 'Вечерний релакс',
+    title: 'Нежный розовый мёд',
+    burn: 'до 22 часов горения',
+    size: 'Высота 13 см • Ручная скрутка',
+    price: '850 ₽',
+    img: 'assets/candle-pink.jpg',
+    selectValue: 'Нежный розовый мёд (13 см)',
+    composition: 'Натуральная пчелиная вощина нежного пудрово-розового оттенка и хлопковый фитиль. Создаёт мягкое камерное освещение для вечернего отдыха.',
+    tips: 'Идеальна за 40 минут до сна или для уютного ужина. Гасите пламя накрытием, чтобы сохранить медовый аромат.',
+  },
+  tree: {
+    category: 'Особая серия',
+    title: 'Зимняя хвоя с ёлочкой',
+    burn: 'до 24 часов горения',
+    size: 'Высота 13 см • Ручной декор',
+    price: '950 ₽',
+    img: 'assets/candle-tree.jpg',
+    selectValue: 'Зимняя хвоя с ёлочкой (13 см)',
+    composition: 'Фактурная голубовато-хвойная вощина с объёмной аппликацией золотистой ёлочки из медовых сот. Атмосферный акцент для зимних вечеров и подарков.',
+    tips: 'Не оставляйте свечу с объёмным восковым декором без присмотра и используйте устойчивый подсвечник.',
+  },
+  melissa: {
+    category: 'Антистресс-дуэт',
+    title: 'Дуэт «Классика и Мелисса»',
+    burn: '2 × 22 часа горения',
+    size: '2 свечи 13 см в крафт-боксе',
+    price: '1 690 ₽',
+    img: 'assets/gift-box.jpg',
+    selectValue: 'Подарочный набор (Классическая + Мелисса)',
+    composition: 'Две свечи ручной скрутки: классическая янтарная и вощина с сушёными листьями мелиссы. Упакованы в крафт-коробку с окошком, наполнителем и открыткой.',
+    tips: 'При горении свечи с травами листочки мелиссы мягко согреваются в воске — следите за пламенем и не оставляйте без внимания.',
+  },
+  giftset: {
+    category: 'Подарочные наборы',
+    title: 'Подарочный сет «Зимний уют»',
+    burn: '2 × 22 часа горения',
+    size: 'Крафт-бокс с окошком и джутом',
+    price: '1 790 ₽',
+    img: 'assets/candle-giftset.jpg',
+    selectValue: 'Подарочный сет «Зимний уют» (2 свечи)',
+    composition: 'Готовый подарок: две фактурные свечи из натуральной пасечной вощины (пудрово-розовая и хвойно-голубая), перевязанные джутом с авторской открыткой.',
+    tips: 'Внутри коробки уже вложена памятка по уходу за вощеными свечами — набор полностью готов к вручению.',
+  },
+  trio: {
+    category: 'Подарочные наборы',
+    title: 'Коллекционное трио «Янтарица»',
+    burn: 'до 68 часов суммарно',
+    size: '3 свечи 13 см • Полный сет',
+    price: '2 490 ₽',
+    img: 'assets/candles-collection.jpg',
+    selectValue: 'Коллекционное трио «Янтарица» (3 свечи)',
+    composition: 'Три свечи ручной работы в одном наборе: «Классическая медовая», «Нежный розовый мёд» и «Зимняя хвоя с ёлочкой» в праздничной крафт-упаковке.',
+    tips: 'Зажигайте свечи по одной под настроение вечера или создайте тёплую композицию из трёх огней для особого повода.',
+  },
+};
+
+function initProductModal() {
+  const modal = document.getElementById('product-modal');
+  const closeBtn = document.getElementById('close-modal-btn');
+  const orderBtn = document.getElementById('modal-order-btn');
+  if (!modal) return;
+
+  let currentSelectValue = '';
+
+  const closeModal = () => {
+    modal.hidden = true;
+  };
+
+  document.querySelectorAll('.details-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-id');
+      const item = id ? PRODUCT_DETAILS[id] : null;
+      if (!item) return;
+
+      currentSelectValue = item.selectValue;
+      document.getElementById('modal-img').src = item.img;
+      document.getElementById('modal-img').alt = item.title;
+      document.getElementById('modal-category').textContent = item.category;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-burn').textContent = item.burn;
+      document.getElementById('modal-size').textContent = item.size;
+      document.getElementById('modal-composition').textContent = item.composition;
+      document.getElementById('modal-tips').textContent = item.tips;
+      document.getElementById('modal-price').textContent = item.price;
+      modal.hidden = false;
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  orderBtn?.addEventListener('click', () => {
+    const select = document.getElementById('product-select');
+    if (select && currentSelectValue) {
+      select.value = currentSelectValue;
+    }
+    closeModal();
+    document.getElementById('order')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => document.getElementById('customer-name')?.focus(), 450);
+  });
+}
