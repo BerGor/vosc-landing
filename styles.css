@@ -873,15 +873,23 @@ body.evening-boost .evening-dot {
   display: grid;
   grid-template-columns: 1fr 1.05fr;
   gap: 2rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .gift-box-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 2.25rem;
   box-shadow: var(--shadow);
+}
+
+.gift-box-card .btn {
+  margin-top: auto;
+  align-self: flex-start;
 }
 
 .gift-lead {
@@ -926,8 +934,10 @@ body.evening-boost .evening-dot {
 }
 
 .gift-side {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 1.25rem;
+  height: 100%;
 }
 
 .gift-photos-duo {
@@ -952,6 +962,10 @@ body.evening-boost .evening-dot {
 }
 
 .care-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background: rgba(20, 20, 22, 0.92);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
