@@ -7,8 +7,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initEveningGlow();
   initHeroGallery();
+  initShadeSwitcher();
   initCatalogFilter();
   initProductModal();
+  initPreorderDemand();
   initScrollAnimations();
   initOrderForm();
   initCookieBanner();
@@ -244,6 +246,8 @@ function initOrderForm() {
     feedback.className = 'form-note';
 
     try {
+      const isPreorder = product.startsWith('[Предзаказ]');
+      const statsSnapshot = getPreorderStatsSummary();
       const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
         method: 'POST',
         headers: {
@@ -251,14 +255,16 @@ function initOrderForm() {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          _subject: `Новая заявка: ${product} — Пчелакс`,
+          _subject: isPreorder ? `ПРЕДЗАКАЗ (спрос): ${product} — Пчелакс` : `Новая заявка: ${product} — Пчелакс`,
           _template: 'table',
           _captcha: 'false',
+          Тип_заявки: isPreorder ? 'Предзаказ новинки (учёт спроса)' : 'Заказ из наличия',
           Товар: product,
           Количество: `${quantity} шт.`,
           Имя: name,
           Контакт: contact,
           Пожелания: wishes || '—',
+          Статистика_интереса_на_устройстве: statsSnapshot,
         }),
       });
 
@@ -382,8 +388,8 @@ function initHeroGallery() {
 
 function initCatalogFilter() {
   const filterWrap = document.getElementById('filter-buttons');
-  const cards = document.querySelectorAll('#products-grid .product-card');
-  if (!filterWrap || !cards.length) return;
+  const groups = document.querySelectorAll('#catalog .catalog-group');
+  if (!filterWrap || !groups.length) return;
 
   filterWrap.addEventListener('click', (event) => {
     const btn = event.target.closest('.filter-btn');
@@ -393,79 +399,180 @@ function initCatalogFilter() {
     filterWrap.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('is-active'));
     btn.classList.add('is-active');
 
-    cards.forEach((card) => {
-      const cat = card.getAttribute('data-category');
-      card.hidden = filter !== 'all' && cat !== filter;
+    groups.forEach((group) => {
+      group.hidden = filter !== 'all' && group.getAttribute('data-group') !== filter;
+    });
+  });
+}
+
+function initShadeSwitcher() {
+  document.querySelectorAll('.shade-dot').forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const img = document.getElementById(dot.getAttribute('data-target'));
+      const src = dot.getAttribute('data-src');
+      if (!img || !src) return;
+      img.src = src;
+      dot.parentElement?.querySelectorAll('.shade-dot').forEach((d) => d.classList.remove('is-active'));
+      dot.classList.add('is-active');
+    });
+  });
+}
+
+/* ---------- Предзаказ новинок и статистика спроса ---------- */
+const PREORDER_STORAGE_KEY = 'pchelaks_preorders_v1';
+const PREORDER_ITEMS = {
+  melissa: 'Свеча «Антистресс» с мелиссой',
+  holder: 'Подсвечники',
+};
+
+function loadPreorderStats() {
+  const stats = { melissa: 0, holder: 0 };
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(PREORDER_STORAGE_KEY) || '{}');
+    Object.keys(stats).forEach((key) => {
+      stats[key] = Number(saved[key]) || 0;
+    });
+  } catch {
+    // ignore storage errors
+  }
+  return stats;
+}
+
+function savePreorderStats(stats) {
+  try {
+    window.localStorage.setItem(PREORDER_STORAGE_KEY, JSON.stringify(stats));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function getPreorderStatsSummary() {
+  const stats = loadPreorderStats();
+  return Object.keys(PREORDER_ITEMS)
+    .map((key) => `${PREORDER_ITEMS[key]}: ${stats[key]}`)
+    .join('; ');
+}
+
+function pluralPreorders(n) {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return 'предзаказ';
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'предзаказа';
+  return 'предзаказов';
+}
+
+function renderPreorderStats() {
+  const stats = loadPreorderStats();
+  const total = Object.values(stats).reduce((sum, v) => sum + v, 0);
+
+  Object.keys(PREORDER_ITEMS).forEach((key) => {
+    const count = stats[key];
+    const percent = total > 0 ? Math.round((count / total) * 100) : 0;
+    const label = document.getElementById(`stat-label-${key}`);
+    const bar = document.getElementById(`stat-bar-${key}`);
+    const pill = document.getElementById(`stat-pill-${key}`);
+    if (label) label.textContent = `${count} ${pluralPreorders(count)} (${percent}%)`;
+    if (bar) bar.style.width = `${total > 0 ? Math.max(percent, 4) : 0}%`;
+    if (pill) pill.textContent = String(count);
+  });
+
+  const totalEl = document.getElementById('stat-total-count');
+  if (totalEl) totalEl.textContent = String(total);
+}
+
+function initPreorderDemand() {
+  const buttons = document.querySelectorAll('.preorder-btn');
+  if (!buttons.length) return;
+
+  renderPreorderStats();
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-preorder-key');
+      const product = btn.getAttribute('data-product');
+      if (!key || !(key in PREORDER_ITEMS)) return;
+
+      const stats = loadPreorderStats();
+      stats[key] += 1;
+      savePreorderStats(stats);
+      renderPreorderStats();
+
+      const select = document.getElementById('product-select');
+      if (select && product) select.value = product;
+
+      showToast('Интерес учтён! Оставьте контакты — сообщим о старте продаж');
+      document.getElementById('order')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => document.getElementById('customer-name')?.focus(), 450);
     });
   });
 }
 
 const PRODUCT_DETAILS = {
-  amber: {
-    category: 'Медовый уют',
-    title: 'Классическая медовая вощина',
-    burn: 'до 22 часов горения',
-    size: 'Высота 13 см • 100% воск',
-    price: '790 ₽',
+  classic: {
+    category: 'Виды свечей',
+    title: 'Классическая свеча из вощины',
+    burn: 'до 2 часов горения',
+    size: 'Разные оттенки • без упаковки',
+    price: '150 ₽',
     img: 'assets/candle-amber.jpg',
-    selectValue: 'Классическая медовая вощина (13 см)',
-    composition: '100% натуральная пасечная вощина первого отжима и плетёный фитиль из небелёного хлопка. Источает тёплый аромат мёда и прополиса без синтетических отдушек.',
-    tips: 'Подрезайте фитиль до 4–5 мм перед каждым зажиганием и ставьте свечу на керамическое блюдце вдали от сквозняков.',
+    selectValue: 'Классическая свеча из вощины (без упаковки) — 150 ₽',
+    composition: 'Лаконичная свеча ручной работы из натуральной пчелиной вощины в разных оттенках — для спокойных вечеров, мягкого света и чистого воздуха в доме.',
+    tips: 'Ставьте свечу на устойчивый несгораемый подсвечник вдали от сквозняков и перед зажиганием подрезайте фитиль до 4–5 мм.',
   },
-  pink: {
-    category: 'Вечерний релакс',
-    title: 'Нежный розовый мёд',
-    burn: 'до 22 часов горения',
-    size: 'Высота 13 см • Ручная скрутка',
-    price: '850 ₽',
-    img: 'assets/candle-pink.jpg',
-    selectValue: 'Нежный розовый мёд (13 см)',
-    composition: 'Натуральная пчелиная вощина нежного пудрово-розового оттенка и хлопковый фитиль. Создаёт мягкое камерное освещение для вечернего отдыха.',
-    tips: 'Идеальна за 40 минут до сна или для уютного ужина. Гасите пламя накрытием, чтобы сохранить медовый аромат.',
-  },
-  tree: {
-    category: 'Особая серия',
-    title: 'Зимняя хвоя с ёлочкой',
-    burn: 'до 24 часов горения',
-    size: 'Высота 13 см • Ручной декор',
-    price: '950 ₽',
+  applique: {
+    category: 'Виды свечей',
+    title: 'Свеча с объёмной аппликацией ёлочки',
+    burn: 'до 2 часов горения',
+    size: 'Праздничный декор • без упаковки',
+    price: '180 ₽',
     img: 'assets/candle-tree.jpg',
-    selectValue: 'Зимняя хвоя с ёлочкой (13 см)',
-    composition: 'Фактурная голубовато-хвойная вощина с объёмной аппликацией золотистой ёлочки из медовых сот. Атмосферный акцент для зимних вечеров и подарков.',
+    selectValue: 'Свеча с объёмной аппликацией ёлочки (без упаковки) — 180 ₽',
+    composition: 'Свеча с праздничным акцентом дарит ровный свет без копоти и медовый уют ровно на один тихий вечер.',
     tips: 'Не оставляйте свечу с объёмным восковым декором без присмотра и используйте устойчивый подсвечник.',
   },
-  melissa: {
-    category: 'Антистресс-дуэт',
-    title: 'Дуэт «Классика и Мелисса»',
-    burn: '2 × 22 часа горения',
-    size: '2 свечи 13 см в крафт-боксе',
-    price: '1 690 ₽',
-    img: 'assets/gift-box.jpg',
-    selectValue: 'Подарочный набор (Классическая + Мелисса)',
-    composition: 'Две свечи ручной скрутки: классическая янтарная и вощина с сушёными листьями мелиссы. Упакованы в крафт-коробку с окошком, наполнителем и открыткой.',
-    tips: 'При горении свечи с травами листочки мелиссы мягко согреваются в воске — следите за пламенем и не оставляйте без внимания.',
+  fir: {
+    category: 'Виды свечей',
+    title: 'Свеча «Ёлочка» из натуральной вощины',
+    burn: 'до 2 часов горения',
+    size: 'Объёмная форма • без упаковки',
+    price: '200 ₽',
+    img: 'assets/candle-fir-shaped.jpg',
+    selectValue: 'Свеча «Ёлочка» из натуральной вощины (без упаковки) — 200 ₽',
+    composition: 'Объёмная форма и живой рельеф пчелиных сот превращают свечу в самостоятельный акцент, который моментально собирает атмосферу праздника.',
+    tips: 'Ставьте «Ёлочку» на керамическое блюдце или подставку — так воск прогорит аккуратно и без подтёков на поверхности.',
   },
-  giftset: {
-    category: 'Подарочные наборы',
-    title: 'Подарочный сет «Зимний уют»',
-    burn: '2 × 22 часа горения',
-    size: 'Крафт-бокс с окошком и джутом',
-    price: '1 790 ₽',
-    img: 'assets/candle-giftset.jpg',
-    selectValue: 'Подарочный сет «Зимний уют» (2 свечи)',
-    composition: 'Готовый подарок: две фактурные свечи из натуральной пасечной вощины (пудрово-розовая и хвойно-голубая), перевязанные джутом с авторской открыткой.',
-    tips: 'Внутри коробки уже вложена памятка по уходу за вощеными свечами — набор полностью готов к вручению.',
+  set_fir: {
+    category: 'Готовый подарок',
+    title: 'Набор «Зимняя сказка» (свеча «Ёлочка»)',
+    burn: 'до 2 часов горения',
+    size: 'Крафтовая коробка с джутом',
+    price: '250 ₽',
+    img: 'assets/set-fir-box.jpg',
+    selectValue: 'Набор «Зимняя сказка» (свеча «Ёлочка» в коробке) — 250 ₽',
+    composition: 'Свеча «Ёлочка» из натуральной вощины с джутом в крафтовой коробке — готовый подарок и уют для зимних вечеров.',
+    tips: 'Набор уже упакован и готов к вручению — просто добавьте пожелание для открытки в комментарии к заказу.',
   },
-  trio: {
-    category: 'Подарочные наборы',
-    title: 'Коллекционное трио «Пчелакс»',
-    burn: 'до 68 часов суммарно',
-    size: '3 свечи 13 см • Полный сет',
-    price: '2 490 ₽',
-    img: 'assets/candles-collection.jpg',
-    selectValue: 'Коллекционное трио «Пчелакс» (3 свечи)',
-    composition: 'Три свечи ручной работы в одном наборе: «Классическая медовая», «Нежный розовый мёд» и «Зимняя хвоя с ёлочкой» в праздничной крафт-упаковке.',
-    tips: 'Зажигайте свечи по одной под настроение вечера или создайте тёплую композицию из трёх огней для особого повода.',
+  set_duo: {
+    category: 'Готовый подарок',
+    title: 'Подарочный набор «Тёплый дуэт»',
+    burn: '2 свечи • до 2 часов каждая',
+    size: 'Коробка + авторская открытка',
+    price: '350 ₽',
+    img: 'assets/set-duo-box.jpg',
+    selectValue: 'Подарочный набор «Тёплый дуэт» (2 свечи в коробке) — 350 ₽',
+    composition: 'Две фактурные свечи из натуральной вощины, перевязанные жгутом, дополненные авторской открыткой и упаковкой — готовый повод для уютного вечера или тёплый подарок.',
+    tips: 'Сочетание оттенков свечей можно указать в пожеланиях к заказу — соберём набор под вас.',
+  },
+  set_premium: {
+    category: 'Пчелакс. Премиум',
+    title: '«Пчелакс. Премиум» — сет «Золотой вечер»',
+    burn: 'Несколько свечей в наборе',
+    size: 'Подарочная коробка + открытка',
+    price: '750 ₽',
+    img: 'assets/set-premium.jpg',
+    selectValue: '«Пчелакс. Премиум» — сет «Золотой вечер» — 750 ₽',
+    composition: 'Премиальный готовый подарок из натуральной вощины — несколько свечей (в классической форме или с ёлочками) в подарочной коробке с открыткой для тёплых вечеров без суеты.',
+    tips: 'Укажите в пожеланиях, какие свечи положить — классические или «Ёлочки», и текст для открытки.',
   },
 };
 

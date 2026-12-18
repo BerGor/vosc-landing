@@ -155,139 +155,244 @@
       <div class="container">
         <div class="section-head-split">
           <div class="section-copy">
-            <span class="section-tag">Ручная работа • 13 см</span>
+            <span class="section-tag">Ручная работа • 100% пчелиный воск</span>
             <h2>Коллекция вощеных свечей и наборов</h2>
-            <p>Выберите свечу для вечернего ритуала или готовый подарочный сет в крафт-упаковке с открыткой.</p>
+            <p>Выберите лаконичную свечу для тихого вечера, готовый подарок в крафтовой коробке или оставьте предзаказ на новинки.</p>
           </div>
 
           <div class="filter-bar" id="filter-buttons" role="tablist" aria-label="Фильтр коллекции">
             <button type="button" class="filter-btn is-active" data-filter="all">Все</button>
-            <button type="button" class="filter-btn" data-filter="cozy">Медовый уют</button>
-            <button type="button" class="filter-btn" data-filter="relax">Вечерний релакс</button>
-            <button type="button" class="filter-btn" data-filter="gift">Подарочные наборы</button>
+            <button type="button" class="filter-btn" data-filter="candles">Виды свечей</button>
+            <button type="button" class="filter-btn" data-filter="gifts">Готовый подарок</button>
+            <button type="button" class="filter-btn" data-filter="soon">Скоро в продаже</button>
           </div>
         </div>
 
-        <div class="cards-3" id="products-grid">
-          <article class="product-card" data-category="cozy" data-id="amber">
-            <div class="product-top">
-              <span class="product-badge">Хит уюта</span>
-              <span class="product-burn">до 22 ч горения</span>
-            </div>
-            <div class="product-media">
-              <img src="assets/candle-amber.jpg" alt="Классическая янтарная свеча из медовой вощины 13 см" loading="lazy" />
-            </div>
-            <h3>Классическая медовая вощина</h3>
-            <p class="product-desc">Натуральный золотистый пасечный воск с тёплым ароматом солнца, сот и прополиса без отдушек.</p>
-            <div class="product-meta">
-              <span class="product-price">790 ₽</span>
-              <span>Высота 13 см • 100% воск</span>
-            </div>
-            <div class="product-actions">
-              <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="amber">Подробнее</button>
-              <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="Классическая медовая вощина (13 см)">Заказать</button>
-            </div>
-          </article>
+        <!-- 1. ВИДЫ СВЕЧЕЙ -->
+        <div class="catalog-group" data-group="candles">
+          <div class="catalog-subhead">
+            <h3>Виды свечей</h3>
+            <span>За 1 свечу без упаковки • до 2 часов горения</span>
+          </div>
 
-          <article class="product-card" data-category="relax" data-id="pink">
-            <div class="product-top">
-              <span class="product-badge">Вечерний релакс</span>
-              <span class="product-burn">до 22 ч горения</span>
-            </div>
-            <div class="product-media">
-              <img src="assets/candle-pink.jpg" alt="Пудрово-розовая свеча из вощины 13 см" loading="lazy" />
-            </div>
-            <h3>Нежный розовый мёд</h3>
-            <p class="product-desc">Деликатный пудровый оттенок натуральной вощины и мягкое тёплое пламя для уютного отдыха.</p>
-            <div class="product-meta">
-              <span class="product-price">850 ₽</span>
-              <span>Высота 13 см • Хлопок</span>
-            </div>
-            <div class="product-actions">
-              <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="pink">Подробнее</button>
-              <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="Нежный розовый мёд (13 см)">Заказать</button>
-            </div>
-          </article>
+          <div class="cards-3">
+            <article class="product-card" data-id="classic">
+              <div class="product-top">
+                <span class="product-badge">Разные оттенки</span>
+                <span class="product-burn">до 2 часов горения</span>
+              </div>
+              <div class="product-media">
+                <img id="classic-card-img" src="assets/candle-amber.jpg" alt="Классическая свеча из натуральной вощины" loading="lazy" />
+                <div class="shade-switcher" aria-label="Выбор оттенка свечи">
+                  <span>Оттенок:</span>
+                  <button type="button" class="shade-dot shade-amber is-active" data-target="classic-card-img" data-src="assets/candle-amber.jpg" aria-label="Янтарный оттенок" title="Янтарный"></button>
+                  <button type="button" class="shade-dot shade-pink" data-target="classic-card-img" data-src="assets/candle-pink.jpg" aria-label="Пудрово-розовый оттенок" title="Пудрово-розовый"></button>
+                </div>
+              </div>
+              <h3>Классическая свеча из вощины</h3>
+              <p class="product-desc">Лаконичная свеча ручной работы из натуральной пчелиной вощины в разных оттенках — для спокойных вечеров, мягкого света и чистого воздуха в доме.</p>
+              <div class="product-meta">
+                <span class="product-price">150 ₽</span>
+                <span>за 1 свечу без упаковки</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="classic">Подробнее</button>
+                <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="Классическая свеча из вощины (без упаковки) — 150 ₽">Заказать</button>
+              </div>
+            </article>
 
-          <article class="product-card" data-category="cozy" data-id="tree">
-            <div class="product-top">
-              <span class="product-badge">Особая серия</span>
-              <span class="product-burn">до 24 ч горения</span>
-            </div>
-            <div class="product-media">
-              <img src="assets/candle-tree.jpg" alt="Свеча Зимняя хвоя с золотистой ёлочкой из вощины" loading="lazy" />
-            </div>
-            <h3>Зимняя хвоя с ёлочкой</h3>
-            <p class="product-desc">Голубовато-хвойная вощина с объёмной аппликацией золотистой ёлочки ручной работы.</p>
-            <div class="product-meta">
-              <span class="product-price">950 ₽</span>
-              <span>Высота 13 см • Ручной декор</span>
-            </div>
-            <div class="product-actions">
-              <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="tree">Подробнее</button>
-              <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="Зимняя хвоя с ёлочкой (13 см)">Заказать</button>
-            </div>
-          </article>
+            <article class="product-card" data-id="applique">
+              <div class="product-top">
+                <span class="product-badge">Праздничный акцент</span>
+                <span class="product-burn">до 2 часов горения</span>
+              </div>
+              <div class="product-media">
+                <img src="assets/candle-tree.jpg" alt="Голубая свеча из вощины с объёмной оранжевой аппликацией ёлочки" loading="lazy" />
+              </div>
+              <h3>Свеча с объёмной аппликацией ёлочки</h3>
+              <p class="product-desc">Свеча с праздничным акцентом дарит ровный свет без копоти и медовый уют ровно на один тихий вечер.</p>
+              <div class="product-meta">
+                <span class="product-price">180 ₽</span>
+                <span>за 1 свечу без упаковки</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="applique">Подробнее</button>
+                <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="Свеча с объёмной аппликацией ёлочки (без упаковки) — 180 ₽">Заказать</button>
+              </div>
+            </article>
 
-          <article class="product-card" data-category="relax" data-id="melissa">
-            <div class="product-top">
-              <span class="product-badge">Антистресс</span>
-              <span class="product-burn">2 × 22 ч горения</span>
-            </div>
-            <div class="product-media">
-              <img src="assets/gift-box.jpg" alt="Набор свечей Классическая и Вощина с мелиссой в крафт-коробке" loading="lazy" />
-            </div>
-            <h3>Дуэт «Классика и Мелисса»</h3>
-            <p class="product-desc">Классическая свеча и вощина с сушёной мелиссой в крафт-боксе для спокойствия и снятия усталости.</p>
-            <div class="product-meta">
-              <span class="product-price">1 690 ₽</span>
-              <span>2 свечи 13 см + открытка</span>
-            </div>
-            <div class="product-actions">
-              <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="melissa">Подробнее</button>
-              <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="Подарочный набор (Классическая + Мелисса)">Заказать</button>
-            </div>
-          </article>
+            <article class="product-card" data-id="fir">
+              <div class="product-top">
+                <span class="product-badge">Объёмная форма</span>
+                <span class="product-burn">до 2 часов горения</span>
+              </div>
+              <div class="product-media">
+                <img src="assets/candle-fir-shaped.jpg" alt="Свеча Ёлочка из натуральной пчелиной вощины" loading="lazy" />
+              </div>
+              <h3>Свеча «Ёлочка» из натуральной вощины</h3>
+              <p class="product-desc">Объёмная форма и живой рельеф пчелиных сот превращают свечу в самостоятельный акцент, который моментально собирает атмосферу праздника.</p>
+              <div class="product-meta">
+                <span class="product-price">200 ₽</span>
+                <span>за 1 свечу без упаковки</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="fir">Подробнее</button>
+                <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="Свеча «Ёлочка» из натуральной вощины (без упаковки) — 200 ₽">Заказать</button>
+              </div>
+            </article>
+          </div>
+        </div>
 
-          <article class="product-card" data-category="gift" data-id="giftset">
-            <div class="product-top">
-              <span class="product-badge">Готовый подарок</span>
-              <span class="product-burn">2 × 22 ч горения</span>
-            </div>
-            <div class="product-media">
-              <img src="assets/candle-giftset.jpg" alt="Подарочный набор вощеных свечей в крафт-коробке с окошком" loading="lazy" />
-            </div>
-            <h3>Подарочный сет «Зимний уют»</h3>
-            <p class="product-desc">Две фактурные свечи из цветной пасечной вощины, перевязанные джутом с авторской открыткой.</p>
-            <div class="product-meta">
-              <span class="product-price">1 790 ₽</span>
-              <span>Крафт-бокс с окошком</span>
-            </div>
-            <div class="product-actions">
-              <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="giftset">Подробнее</button>
-              <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="Подарочный сет «Зимний уют» (2 свечи)">Заказать</button>
-            </div>
-          </article>
+        <!-- 2. ГОТОВЫЙ ПОДАРОК (НАБОРЫ) -->
+        <div class="catalog-group" data-group="gifts">
+          <div class="catalog-subhead">
+            <h3>Готовый подарок • Подарочные наборы</h3>
+            <span>В крафтовой или подарочной коробке с джутом и открыткой</span>
+          </div>
 
-          <article class="product-card" data-category="gift" data-id="trio">
-            <div class="product-top">
-              <span class="product-badge">Премиум-трио</span>
-              <span class="product-burn">до 68 ч суммарно</span>
+          <div class="cards-3">
+            <article class="product-card" data-id="set_fir">
+              <div class="product-top">
+                <span class="product-badge">Готовый подарок</span>
+                <span class="product-burn">Крафт-коробка с джутом</span>
+              </div>
+              <div class="product-media product-media-box">
+                <img src="assets/set-fir-box.jpg" alt="Свеча Ёлочка из натуральной вощины в крафтовой коробке с джутом" loading="lazy" />
+              </div>
+              <h3>Набор «Зимняя сказка» (свеча «Ёлочка»)</h3>
+              <p class="product-desc">Свеча «Ёлочка» из натуральной вощины с джутом в крафтовой коробке — готовый подарок и уют для зимних вечеров.</p>
+              <div class="product-meta">
+                <span class="product-price">250 ₽</span>
+                <span>свеча «Ёлочка» в коробке</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="set_fir">Подробнее</button>
+                <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="Набор «Зимняя сказка» (свеча «Ёлочка» в коробке) — 250 ₽">Заказать</button>
+              </div>
+            </article>
+
+            <article class="product-card" data-id="set_duo">
+              <div class="product-top">
+                <span class="product-badge">Готовый подарок</span>
+                <span class="product-burn">2 свечи + открытка</span>
+              </div>
+              <div class="product-media product-media-box">
+                <img src="assets/set-duo-box.jpg" alt="Две свечи из натуральной вощины в коробке с авторской открыткой" loading="lazy" />
+              </div>
+              <h3>Подарочный набор «Тёплый дуэт»</h3>
+              <p class="product-desc">Две фактурные свечи из натуральной вощины, перевязанные жгутом, дополненные авторской открыткой и упаковкой — готовый повод для уютного вечера или тёплый подарок.</p>
+              <div class="product-meta">
+                <span class="product-price">350 ₽</span>
+                <span>2 свечи в крафт-коробке</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="set_duo">Подробнее</button>
+                <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="Подарочный набор «Тёплый дуэт» (2 свечи в коробке) — 350 ₽">Заказать</button>
+              </div>
+            </article>
+
+            <article class="product-card" data-id="set_premium">
+              <div class="product-top">
+                <span class="product-badge">Пчелакс. Премиум</span>
+                <span class="product-burn">Подарочный сет</span>
+              </div>
+              <div class="product-media product-media-box">
+                <img src="assets/set-premium.jpg" alt="Пчелакс Премиум — подарочный сет свечей из натуральной вощины" loading="lazy" />
+              </div>
+              <h3>«Пчелакс. Премиум» — сет «Золотой вечер»</h3>
+              <p class="product-desc">Премиальный готовый подарок из натуральной вощины — несколько свечей (в классической форме или с ёлочками) в подарочной коробке с открыткой для тёплых вечеров без суеты.</p>
+              <div class="product-meta">
+                <span class="product-price">750 ₽</span>
+                <span>подарочная коробка + открытка</span>
+              </div>
+              <div class="product-actions">
+                <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="set_premium">Подробнее</button>
+                <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="«Пчелакс. Премиум» — сет «Золотой вечер» — 750 ₽">Заказать</button>
+              </div>
+            </article>
+          </div>
+        </div>
+        <!-- 3. СКОРО В ПРОДАЖЕ • ПРЕДЗАКАЗ И СТАТИСТИКА СПРОСА -->
+        <div class="catalog-group" data-group="soon">
+          <div class="catalog-subhead">
+            <h3>Скоро в коллекции «Пчелакс»</h3>
+            <span>Оставьте предзаказ — мы учитываем статистику спроса перед выпуском первой партии</span>
+          </div>
+
+          <div class="soon-grid">
+            <article class="product-card" data-id="soon_melissa">
+              <div class="product-top">
+                <span class="product-badge badge-soon">Скоро в продаже</span>
+                <span class="product-burn">Антистресс • с мелиссой</span>
+              </div>
+              <div class="product-media">
+                <img src="assets/candle-melissa.jpg" alt="Свеча из натуральной вощины Антистресс с добавлением трав мелиссы" loading="lazy" />
+              </div>
+              <h3>Свеча из вощины «Антистресс» с мелиссой</h3>
+              <p class="product-desc">Создана для того, чтобы вы могли по-настоящему выдохнуть. Натуральная пчелиная вощина даёт ровное, чистое пламя без копоти, а добавление сушёной мелиссы добавляет тонкий, успокаивающий травяной оттенок и делает вечерний ритуал ещё глубже.</p>
+              <div class="demand-stat-row">
+                <div class="demand-stat-top">
+                  <span>Спрос на новинку:</span>
+                  <strong id="stat-label-melissa">0 предзаказов (0%)</strong>
+                </div>
+                <div class="demand-bar">
+                  <div class="demand-bar-fill" id="stat-bar-melissa" style="width: 50%"></div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-block preorder-btn"
+                data-preorder-key="melissa"
+                data-product="[Предзаказ] Свеча из вощины «Антистресс» с мелиссой">
+                Предзаказ
+              </button>
+            </article>
+
+            <article class="product-card" data-id="soon_holder">
+              <div class="product-top">
+                <span class="product-badge badge-soon">Скоро в коллекции «Пчелакс»</span>
+                <span class="product-burn">Аксессуары для дома</span>
+              </div>
+              <div class="product-media">
+                <div class="candlestick-visual" aria-hidden="true">
+                  <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M60 12C60 12 52 22 52 28.5C52 33 55.6 36.5 60 36.5C64.4 36.5 68 33 68 28.5C68 22 60 12 60 12Z" fill="#E2C07D"/>
+                    <line x1="60" y1="36.5" x2="60" y2="42" stroke="#D4AF37" stroke-width="2"/>
+                    <rect x="46" y="42" width="28" height="48" rx="4" fill="#D4AF37" fill-opacity="0.16" stroke="#E2C07D" stroke-width="2"/>
+                    <path d="M46 54H74M46 66H74M46 78H74" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1.3"/>
+                    <path d="M26 90H94C91 101 81 108 68 109V117H82C84.2 117 86 118.8 86 121H34C34 118.8 35.8 117 38 117H52V109C39 108 29 101 26 90Z" fill="#D4AF37" fill-opacity="0.22" stroke="#D4AF37" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="candlestick-caption">Бережное горение • Пчелакс</span>
+                </div>
+              </div>
+              <h3>Подсвечники для бережного горения</h3>
+              <p class="product-desc">Скоро в коллекции «Пчелакс»: подсвечники для бережного горения и уюта без лишних забот.</p>
+              <div class="demand-stat-row">
+                <div class="demand-stat-top">
+                  <span>Спрос на новинку:</span>
+                  <strong id="stat-label-holder">0 предзаказов (0%)</strong>
+                </div>
+                <div class="demand-bar">
+                  <div class="demand-bar-fill" id="stat-bar-holder" style="width: 50%"></div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-block preorder-btn"
+                data-preorder-key="holder"
+                data-product="[Предзаказ] Подсвечник «Пчелакс» для бережного горения">
+                Предзаказ
+              </button>
+            </article>
+          </div>
+
+          <div class="demand-summary" id="demand-summary" aria-live="polite">
+            <div class="demand-summary-copy">
+              <strong>Статистика интереса клиентов к новинкам</strong>
+              <span>Нажмите «Предзаказ», чтобы отметить интерес и забронировать новинку из первой партии.</span>
             </div>
-            <div class="product-media">
-              <img src="assets/candles-collection.jpg" alt="Коллекционный набор Трио Пчелакс из трёх свечей" loading="lazy" />
+            <div class="demand-metrics">
+              <span class="demand-pill">Всего откликов: <b id="stat-total-count">0</b></span>
+              <span class="demand-pill">«Антистресс» с мелиссой: <b id="stat-pill-melissa">0</b></span>
+              <span class="demand-pill">Подсвечники: <b id="stat-pill-holder">0</b></span>
             </div>
-            <h3>Коллекционное трио «Пчелакс»</h3>
-            <p class="product-desc">Янтарная классика, розовый мёд и «Зимняя хвоя» с праздничным оформлением и памяткой по уходу.</p>
-            <div class="product-meta">
-              <span class="product-price">2 490 ₽</span>
-              <span>3 свечи 13 см • Подарочный сет</span>
-            </div>
-            <div class="product-actions">
-              <button type="button" class="btn btn-sm btn-ghost details-btn" data-id="trio">Подробнее</button>
-              <button type="button" class="btn btn-sm btn-primary select-product-btn" data-product="Коллекционное трио «Пчелакс» (3 свечи)">Заказать</button>
-            </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
@@ -423,7 +528,7 @@
             </li>
           </ul>
           <a href="#order" class="btn btn-lg btn-primary select-product-btn"
-            data-product="Подарочный сет «Зимний уют» (2 свечи)">
+            data-product="Подарочный набор «Тёплый дуэт» (2 свечи в коробке) — 350 ₽">
             Заказать подарочный набор
           </a>
         </div>
@@ -431,12 +536,12 @@
         <div class="gift-side">
           <div class="gift-photos-duo">
             <figure class="gift-photo-wrap">
-              <img src="assets/candle-giftset.jpg"
-                alt="Подарочные крафт-коробки с цветными свечами из вощины, джутом и открыткой" loading="lazy" />
+              <img src="assets/set-fir-boxes-scene.jpg"
+                alt="Подарочные крафтовые коробки со свечами Ёлочка из натуральной вощины" loading="lazy" />
             </figure>
             <figure class="gift-photo-wrap">
-              <img src="assets/gift-box.jpg"
-                alt="Открытый подарочный набор: классическая свеча и вощина с мелиссой" loading="lazy" />
+              <img src="assets/set-duo-box.jpg"
+                alt="Подарочный набор из двух свечей ручной работы с джутом и открыткой" loading="lazy" />
             </figure>
           </div>
 
@@ -476,15 +581,22 @@
           <input type="text" name="_honey" id="order-honey" style="display: none" tabindex="-1" autocomplete="off"
             aria-hidden="true" />
           <div class="form-group">
-            <label for="product-select">Свеча или подарочный набор</label>
+            <label for="product-select">Свеча, подарочный набор или предзаказ</label>
             <select id="product-select" name="product">
-              <option value="Классическая медовая вощина (13 см)">Классическая медовая вощина (13 см) — 790 ₽</option>
-              <option value="Нежный розовый мёд (13 см)">Нежный розовый мёд (13 см) — 850 ₽</option>
-              <option value="Зимняя хвоя с ёлочкой (13 см)">Зимняя хвоя с ёлочкой (13 см) — 950 ₽</option>
-              <option value="Вощина с мелиссой (13 см)">Вощина с мелиссой (13 см) — 850 ₽</option>
-              <option value="Подарочный набор (Классическая + Мелисса)">Дуэт «Классика и Мелисса» (2 свечи) — 1 690 ₽</option>
-              <option value="Подарочный сет «Зимний уют» (2 свечи)">Подарочный сет «Зимний уют» (2 свечи) — 1 790 ₽</option>
-              <option value="Коллекционное трио «Пчелакс» (3 свечи)">Коллекционное трио «Пчелакс» (3 свечи) — 2 490 ₽</option>
+              <optgroup label="Виды свечей (без упаковки)">
+                <option value="Классическая свеча из вощины (без упаковки) — 150 ₽">Классическая свеча из вощины (без упаковки) — 150 ₽</option>
+                <option value="Свеча с объёмной аппликацией ёлочки (без упаковки) — 180 ₽">Свеча с объёмной аппликацией ёлочки (без упаковки) — 180 ₽</option>
+                <option value="Свеча «Ёлочка» из натуральной вощины (без упаковки) — 200 ₽">Свеча «Ёлочка» из натуральной вощины (без упаковки) — 200 ₽</option>
+              </optgroup>
+              <optgroup label="Готовый подарок (наборы в коробке)">
+                <option value="Набор «Зимняя сказка» (свеча «Ёлочка» в коробке) — 250 ₽">Набор «Зимняя сказка» (свеча «Ёлочка» в коробке) — 250 ₽</option>
+                <option value="Подарочный набор «Тёплый дуэт» (2 свечи в коробке) — 350 ₽">Подарочный набор «Тёплый дуэт» (2 свечи в коробке) — 350 ₽</option>
+                <option value="«Пчелакс. Премиум» — сет «Золотой вечер» — 750 ₽">«Пчелакс. Премиум» — сет «Золотой вечер» — 750 ₽</option>
+              </optgroup>
+              <optgroup label="Предзаказ новинок (скоро в продаже)">
+                <option value="[Предзаказ] Свеча из вощины «Антистресс» с мелиссой">[Предзаказ] Свеча из вощины «Антистресс» с мелиссой</option>
+                <option value="[Предзаказ] Подсвечник «Пчелакс» для бережного горения">[Предзаказ] Подсвечник «Пчелакс» для бережного горения</option>
+              </optgroup>
             </select>
           </div>
 
