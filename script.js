@@ -3,7 +3,11 @@
 // Пример: const ORDER_EMAIL = 'example@mail.ru';
 const ORDER_EMAIL = 'gor_@bk.ru';
 
+// Номер счётчика Яндекс Метрики (подключён в <head> страниц).
+const YANDEX_METRIKA_ID = 115188419;
+
 document.addEventListener('DOMContentLoaded', () => {
+  initYandexMetrika();
   initMobileMenu();
   initEveningGlow();
   initHeroGallery();
@@ -189,6 +193,8 @@ function initOrderForm() {
         productSelect.value = selectedProduct;
       }
 
+      trackMetrikaGoal('order_click', { product: selectedProduct || 'Кнопка заказа' });
+
       if (btn.tagName === 'BUTTON') {
         event.preventDefault();
         orderSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -274,6 +280,7 @@ function initOrderForm() {
 
       feedback.textContent = `Спасибо, ${name}! Заявка на «${product}» (${quantity} шт.) отправлена — скоро свяжемся с вами по контакту ${contact}.`;
       feedback.className = 'form-note is-success';
+      trackMetrikaGoal('order_submit', { product, quantity: Number(quantity) || 1 });
       orderForm.reset();
       if (productSelect) {
         productSelect.value = product;
@@ -500,6 +507,8 @@ function initPreorderDemand() {
       const select = document.getElementById('product-select');
       if (select && product) select.value = product;
 
+      trackMetrikaGoal('preorder_click', { product: PREORDER_ITEMS[key] });
+      trackMetrikaGoal(`preorder_${key}`, { product: PREORDER_ITEMS[key] });
       showToast('Интерес учтён! Оставьте контакты — сообщим о старте продаж');
       document.getElementById('order')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(() => document.getElementById('customer-name')?.focus(), 450);
@@ -621,8 +630,30 @@ function initProductModal() {
     if (select && currentSelectValue) {
       select.value = currentSelectValue;
     }
+    trackMetrikaGoal('order_click', { product: currentSelectValue || 'Из окна подробнее' });
     closeModal();
     document.getElementById('order')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(() => document.getElementById('customer-name')?.focus(), 450);
   });
+}
+
+/* ---------- Яндекс Метрика ---------- */
+function initYandexMetrika() {
+  if (!YANDEX_METRIKA_ID) return;
+
+  // Отслеживание нажатий на кнопку «Заказать» в шапке и мобильном меню
+  document.querySelectorAll('.header-cta, .mobile-menu-cta').forEach((link) => {
+    link.addEventListener('click', () => {
+      trackMetrikaGoal('order_click', { product: 'Кнопка в шапке' });
+    });
+  });
+}
+
+function trackMetrikaGoal(goalName, params = {}) {
+  if (!YANDEX_METRIKA_ID || typeof window.ym !== 'function') return;
+  try {
+    window.ym(YANDEX_METRIKA_ID, 'reachGoal', goalName, params);
+  } catch {
+    // ignore analytics errors
+  }
 }

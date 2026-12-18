@@ -497,8 +497,8 @@ body.evening-boost .evening-dot {
 
 .hero-thumbs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.55rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
   margin-top: 0.75rem;
   position: relative;
   z-index: 2;

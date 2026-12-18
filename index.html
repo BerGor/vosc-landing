@@ -22,6 +22,20 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115188419', 'ym');
+
+    ym(115188419, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115188419" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
 </head>
 
 <body>
@@ -136,6 +150,27 @@
             <div class="hero-photo-frame">
               <img id="hero-main-photo" src="assets/candles-collection.jpg"
                 alt="Коллекция горящих вощеных свечей Пчелакс рядом с подарочными крафт-коробками" />
+            </div>
+
+            <div class="hero-thumbs" role="group" aria-label="Альбом коллекции Пчелакс">
+              <button type="button" class="hero-thumb is-active"
+                data-src="assets/candles-collection.jpg"
+                data-caption="Коллекция «Пчелакс» • Свечи ручной скрутки и подарочные крафт-наборы"
+                aria-label="Показать фото коллекции свечей">
+                <img src="assets/candles-collection.jpg" alt="Коллекция свечей Пчелакс" />
+              </button>
+              <button type="button" class="hero-thumb"
+                data-src="assets/hero-album-1.jpg"
+                data-caption="Свечи «Ёлочка» из натуральной вощины и подарочная коробка с открыткой"
+                aria-label="Показать фото свечей Ёлочка и коробки с открыткой">
+                <img src="assets/hero-album-1.jpg" alt="Свечи Ёлочка и крафт-коробка" />
+              </button>
+              <button type="button" class="hero-thumb"
+                data-src="assets/hero-album-2.jpg"
+                data-caption="Подарочные наборы «Пчелакс. Премиум» — готовый подарок для тёплых вечеров"
+                aria-label="Показать фото подарочных наборов Пчелакс Премиум">
+                <img src="assets/hero-album-2.jpg" alt="Подарочные наборы Пчелакс Премиум" />
+              </button>
             </div>
 
             <div class="floating-note">
