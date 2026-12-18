@@ -12,7 +12,7 @@ const YANDEX_METRIKA_ID = 115188419;
 // MAX: https://max.ru/u/<ваш_код_из_профиля>
 // VK:  https://vk.me/<ваш_ник_или_club_id>
 const MAX_CHAT_URL = 'https://max.ru/u/YOUR_MAX_LINK';
-const VK_CHAT_URL = 'https://vk.me/YOUR_VK_ID';
+const VK_CHAT_URL = 'https://vk.me/m.obukhova93';
 
 document.addEventListener('DOMContentLoaded', () => {
   initYandexMetrika();
