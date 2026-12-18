@@ -251,7 +251,7 @@ function initOrderForm() {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          _subject: `Новая заявка: ${product} — Янтарица`,
+          _subject: `Новая заявка: ${product} — Пчелакс`,
           _template: 'table',
           _captcha: 'false',
           Товар: product,
@@ -273,7 +273,7 @@ function initOrderForm() {
         productSelect.value = product;
       }
     } catch {
-      const subject = encodeURIComponent(`Заказ свечей «Янтарица»: ${product}`);
+      const subject = encodeURIComponent(`Заказ свечей «Пчелакс»: ${product}`);
       const body = encodeURIComponent(
         `Товар: ${product}\nКоличество: ${quantity}\nИмя: ${name}\nКонтакт: ${contact}\nПожелания: ${wishes || '—'}`
       );
@@ -458,12 +458,12 @@ const PRODUCT_DETAILS = {
   },
   trio: {
     category: 'Подарочные наборы',
-    title: 'Коллекционное трио «Янтарица»',
+    title: 'Коллекционное трио «Пчелакс»',
     burn: 'до 68 часов суммарно',
     size: '3 свечи 13 см • Полный сет',
     price: '2 490 ₽',
     img: 'assets/candles-collection.jpg',
-    selectValue: 'Коллекционное трио «Янтарица» (3 свечи)',
+    selectValue: 'Коллекционное трио «Пчелакс» (3 свечи)',
     composition: 'Три свечи ручной работы в одном наборе: «Классическая медовая», «Нежный розовый мёд» и «Зимняя хвоя с ёлочкой» в праздничной крафт-упаковке.',
     tips: 'Зажигайте свечи по одной под настроение вечера или создайте тёплую композицию из трёх огней для особого повода.',
   },

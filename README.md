@@ -1,4 +1,4 @@
-# Янтарица — лендинг натуральных свечей
+# Пчелакс — лендинг натуральных свечей
 
 Статический лендинг для свечей ручной работы из 100% натуральной медовой вощины (HTML5 + CSS3 + Vanilla JS), подготовленный к бесплатной публикации на **GitHub Pages**.
 
@@ -7,7 +7,7 @@
 - **Чистая структура в корне:** `index.html`, `styles.css`, `script.js`, `assets/gift-box.jpg` (без служебных файлов `__MACOSX`).
 - **Оптимизация и SEO:**
   - добавлен векторный фавикон [`favicon.svg`](favicon.svg);
-  - добавлены Open Graph-теги (`og:title`, `og:description`, `og:image`) и `theme-color`, унифицировано название «Янтарица»;
+  - добавлены Open Graph-теги (`og:title`, `og:description`, `og:image`) и `theme-color`, унифицировано название «Пчелакс»;
   - фото [`assets/gift-box.jpg`](assets/gift-box.jpg) сжато с **810 КБ до 212 КБ** без потери разрешения (`1152×864`);
   - в [`script.js`](script.js) добавлена константа `TELEGRAM_USERNAME` — достаточно вписать туда свой ник без `@`, и заявки начнут открываться готовым сообщением в Telegram.
 - **Инфраструктура GitHub Pages:** добавлены `.nojekyll`, `.gitignore` и автодеплой [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
