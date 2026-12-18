@@ -932,8 +932,8 @@ body.evening-boost .evening-dot {
 
 .gift-photos-duo {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 0.85rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
 }
 
 .gift-photo-wrap {
