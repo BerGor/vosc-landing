@@ -1,10 +1,18 @@
-// Укажите вашу почту (или защищённый ID из письма активации FormSubmit),
-// чтобы заявки с сайта приходили прямо на e-mail.
-// Пример: const ORDER_EMAIL = 'example@mail.ru';
+// Ключ доступа Web3Forms (получите бесплатно за 10 секунд на https://web3forms.com
+// на почту mvk93@bk.ru или gor_@bk.ru). Пока стоит заглушка, работает резервный FormSubmit.
+const WEB3FORMS_ACCESS_KEY = 'cf3e2712-a969-4292-a564-b3dffaec8865';
+
+// Резервная почта (для mailto и FormSubmit, пока не указан WEB3FORMS_ACCESS_KEY).
 const ORDER_EMAIL = 'gor_@bk.ru';
 
 // Номер счётчика Яндекс Метрики (подключён в <head> страниц).
 const YANDEX_METRIKA_ID = 115188419;
+
+// Ссылки на мессенджеры для быстрого заказа (замените заглушки на реальные):
+// MAX: https://max.ru/u/<ваш_код_из_профиля>
+// VK:  https://vk.me/<ваш_ник_или_club_id>
+const MAX_CHAT_URL = 'https://max.ru/u/YOUR_MAX_LINK';
+const VK_CHAT_URL = 'https://vk.me/YOUR_VK_ID';
 
 document.addEventListener('DOMContentLoaded', () => {
   initYandexMetrika();
@@ -17,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPreorderDemand();
   initScrollAnimations();
   initOrderForm();
+  initMessengerButtons();
   initCookieBanner();
 });
 
@@ -233,9 +242,11 @@ function initOrderForm() {
 
     consentLabel?.classList.remove('is-invalid');
 
+    const web3Key = WEB3FORMS_ACCESS_KEY.trim();
+    const useWeb3Forms = Boolean(web3Key && web3Key !== 'YOUR_WEB3FORMS_ACCESS_KEY');
     const targetEmail = ORDER_EMAIL.trim();
-    if (!targetEmail) {
-      feedback.textContent = `Спасибо, ${name}! Заявка на «${product}» (${quantity} шт.) принята в демо-режиме (укажите почту в ORDER_EMAIL в script.js для реальной отправки).`;
+    if (!useWeb3Forms && !targetEmail) {
+      feedback.textContent = `Спасибо, ${name}! Заявка на «${product}» (${quantity} шт.) принята в демо-режиме (укажите WEB3FORMS_ACCESS_KEY в script.js).`;
       feedback.className = 'form-note is-success';
       orderForm.reset();
       if (productSelect) productSelect.value = product;
@@ -254,28 +265,58 @@ function initOrderForm() {
     try {
       const isPreorder = product.startsWith('[Предзаказ]');
       const statsSnapshot = getPreorderStatsSummary();
-      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          _subject: isPreorder ? `ПРЕДЗАКАЗ (спрос): ${product} — Пчелакс` : `Новая заявка: ${product} — Пчелакс`,
-          _template: 'table',
-          _captcha: 'false',
-          Тип_заявки: isPreorder ? 'Предзаказ новинки (учёт спроса)' : 'Заказ из наличия',
-          Товар: product,
-          Количество: `${quantity} шт.`,
-          Имя: name,
-          Контакт: contact,
-          Пожелания: wishes || '—',
-          Статистика_интереса_на_устройстве: statsSnapshot,
-        }),
-      });
+      const subjectLine = isPreorder
+        ? `ПРЕДЗАКАЗ (спрос): ${product} — Пчелакс`
+        : `Новая заявка: ${product} — Пчелакс`;
 
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+      let response;
+      if (useWeb3Forms) {
+        response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: web3Key,
+            subject: subjectLine,
+            from_name: 'Пчелакс — Сайт',
+            'Тип заявки': isPreorder ? 'Предзаказ новинки (учёт спроса)' : 'Заказ из наличия',
+            'Товар': product,
+            'Количество': `${quantity} шт.`,
+            'Имя': name,
+            'Контакт': contact,
+            'Пожелания': wishes || '—',
+            'Статистика интереса': statsSnapshot,
+          }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result.success === false) {
+          throw new Error(result.message || `HTTP ${response.status}`);
+        }
+      } else {
+        response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            _subject: subjectLine,
+            _template: 'table',
+            _captcha: 'false',
+            Тип_заявки: isPreorder ? 'Предзаказ новинки (учёт спроса)' : 'Заказ из наличия',
+            Товар: product,
+            Количество: `${quantity} шт.`,
+            Имя: name,
+            Контакт: contact,
+            Пожелания: wishes || '—',
+            Статистика_интереса_на_устройстве: statsSnapshot,
+          }),
+        });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
       }
 
       feedback.textContent = `Спасибо, ${name}! Заявка на «${product}» (${quantity} шт.) отправлена — скоро свяжемся с вами по контакту ${contact}.`;
@@ -697,4 +738,84 @@ function trackMetrikaGoal(goalName, params = {}) {
   } catch {
     // ignore analytics errors
   }
+}
+
+/* ---------- Кнопки быстрого заказа в MAX и VK ---------- */
+function buildOrderMessageFromForm() {
+  const product = document.getElementById('product-select')?.value || '';
+  const quantity = document.getElementById('quantity')?.value || '1';
+  const name = document.getElementById('customer-name')?.value.trim() || '';
+  const contact = document.getElementById('contact')?.value.trim() || '';
+  const wishes = document.getElementById('wishes')?.value.trim() || '';
+
+  const lines = ['Здравствуйте! Хочу оставить заявку на сайте «Пчелакс»:'];
+  if (product) lines.push(`• Товар: ${product}`);
+  lines.push(`• Количество: ${quantity} шт.`);
+  if (name) lines.push(`• Имя: ${name}`);
+  if (contact) lines.push(`• Контакт: ${contact}`);
+  if (wishes) lines.push(`• Пожелания / открытка: ${wishes}`);
+  return lines.join('\n');
+}
+
+function copyTextToClipboard(text) {
+  if (navigator.clipboard?.writeText) {
+    return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(area);
+    return Promise.resolve(ok);
+  } catch {
+    return Promise.resolve(false);
+  }
+}
+
+function initMessengerButtons() {
+  const buttons = [
+    { id: 'btn-order-max', url: MAX_CHAT_URL, key: 'max', label: 'MAX', supportsTextParam: true },
+    { id: 'btn-order-vk', url: VK_CHAT_URL, key: 'vk', label: 'VK', supportsTextParam: false },
+  ];
+
+  buttons.forEach(({ id, url, key, label, supportsTextParam }) => {
+    const link = document.getElementById(id);
+    if (!link) return;
+
+    const cleanUrl = (url || '').trim();
+    if (cleanUrl) link.href = cleanUrl;
+
+    link.addEventListener('click', (event) => {
+      const product = document.getElementById('product-select')?.value || '';
+      const orderText = buildOrderMessageFromForm();
+
+      trackMetrikaGoal('messenger_click', { messenger: label, product });
+      trackMetrikaGoal(`messenger_${key}`, { product });
+
+      const isPlaceholder = !cleanUrl || cleanUrl.includes('YOUR_MAX_LINK') || cleanUrl.includes('YOUR_VK_ID');
+      if (isPlaceholder) {
+        event.preventDefault();
+        copyTextToClipboard(orderText);
+        showToast(`Ссылка на ${label} пока заглушка — текст заявки уже скопирован для проверки`);
+        return;
+      }
+
+      if (supportsTextParam) {
+        const sep = cleanUrl.includes('?') ? '&' : '?';
+        link.href = `${cleanUrl}${sep}text=${encodeURIComponent(orderText)}`;
+      } else {
+        link.href = cleanUrl;
+      }
+
+      copyTextToClipboard(orderText).then((copied) => {
+        if (copied) {
+          showToast(`Заявка скопирована — нажмите «Вставить» в чате ${label}`);
+        }
+      });
+    });
+  });
 }

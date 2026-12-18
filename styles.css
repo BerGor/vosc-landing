@@ -1706,3 +1706,76 @@ body.evening-boost .evening-dot {
   width: 22px;
   background: var(--gold);
 }
+
+/* Messenger Direct Order Buttons (MAX & VK) */
+.messenger-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.messenger-divider::before,
+.messenger-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(212, 175, 55, 0.2);
+}
+
+.messenger-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.btn-messenger {
+  padding: 0.75rem 1rem;
+  font-size: 0.86rem;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--cream);
+}
+
+.btn-messenger:hover {
+  transform: translateY(-1px);
+}
+
+.messenger-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.btn-max {
+  border-color: rgba(110, 92, 255, 0.48);
+  background: rgba(110, 92, 255, 0.12);
+}
+.btn-max .messenger-icon { color: #9b8cff; }
+.btn-max:hover {
+  border-color: #9b8cff;
+  background: rgba(110, 92, 255, 0.22);
+  color: #fff;
+}
+
+.btn-vk {
+  border-color: rgba(0, 119, 255, 0.48);
+  background: rgba(0, 119, 255, 0.12);
+}
+.btn-vk .messenger-icon { color: #5aa7ff; }
+.btn-vk:hover {
+  border-color: #5aa7ff;
+  background: rgba(0, 119, 255, 0.22);
+  color: #fff;
+}
+
+@media (max-width: 520px) {
+  .messenger-actions {
+    grid-template-columns: 1fr;
+  }
+}
