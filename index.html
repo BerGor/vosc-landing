@@ -147,30 +147,24 @@
               <polygon points="50,20 75,35 75,65 50,80 25,65 25,35" stroke="currentColor" stroke-width="0.9"/>
             </svg>
 
-            <div class="hero-photo-frame">
+            <div class="hero-photo-frame hero-slider" id="hero-slider">
               <img id="hero-main-photo" src="assets/candles-collection.jpg"
                 alt="Коллекция горящих вощеных свечей Пчелакс рядом с подарочными крафт-коробками" />
-            </div>
 
-            <div class="hero-thumbs" role="group" aria-label="Альбом коллекции Пчелакс">
-              <button type="button" class="hero-thumb is-active"
-                data-src="assets/candles-collection.jpg"
-                data-caption="Коллекция «Пчелакс» • Свечи ручной скрутки и подарочные крафт-наборы"
-                aria-label="Показать фото коллекции свечей">
-                <img src="assets/candles-collection.jpg" alt="Коллекция свечей Пчелакс" />
+              <span class="hero-slide-counter" id="hero-slide-counter" aria-live="polite">1 / 3</span>
+
+              <button type="button" class="hero-nav-btn hero-nav-prev" id="hero-prev" aria-label="Предыдущее фото">
+                ‹
               </button>
-              <button type="button" class="hero-thumb"
-                data-src="assets/hero-album-1.jpg"
-                data-caption="Свечи «Ёлочка» из натуральной вощины и подарочная коробка с открыткой"
-                aria-label="Показать фото свечей Ёлочка и коробки с открыткой">
-                <img src="assets/hero-album-1.jpg" alt="Свечи Ёлочка и крафт-коробка" />
+              <button type="button" class="hero-nav-btn hero-nav-next" id="hero-next" aria-label="Следующее фото">
+                ›
               </button>
-              <button type="button" class="hero-thumb"
-                data-src="assets/hero-album-2.jpg"
-                data-caption="Подарочные наборы «Пчелакс. Премиум» — готовый подарок для тёплых вечеров"
-                aria-label="Показать фото подарочных наборов Пчелакс Премиум">
-                <img src="assets/hero-album-2.jpg" alt="Подарочные наборы Пчелакс Премиум" />
-              </button>
+
+              <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Переключение фото альбома">
+                <button type="button" class="hero-dot is-active" data-slide="0" aria-label="Фото 1 из 3" aria-selected="true"></button>
+                <button type="button" class="hero-dot" data-slide="1" aria-label="Фото 2 из 3" aria-selected="false"></button>
+                <button type="button" class="hero-dot" data-slide="2" aria-label="Фото 3 из 3" aria-selected="false"></button>
+              </div>
             </div>
 
             <div class="floating-note">

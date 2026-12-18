@@ -371,26 +371,67 @@ function initEveningGlow() {
   });
 }
 
+const HERO_SLIDES = [
+  {
+    src: 'assets/candles-collection.jpg',
+    alt: 'Коллекция горящих вощеных свечей Пчелакс рядом с подарочными крафт-коробками',
+    caption: 'Коллекция «Пчелакс» • Свечи ручной скрутки и подарочные крафт-наборы',
+  },
+  {
+    src: 'assets/hero-album-1.jpg',
+    alt: 'Свечи Ёлочка из натуральной вощины и подарочная крафт-коробка с открыткой',
+    caption: 'Свечи «Ёлочка» из натуральной вощины и подарочная коробка с открыткой',
+  },
+  {
+    src: 'assets/hero-album-2.jpg',
+    alt: 'Подарочные наборы Пчелакс Премиум и свечи Ёлочка',
+    caption: 'Подарочные наборы «Пчелакс. Премиум» — готовый подарок для тёплых вечеров',
+  },
+];
+
 function initHeroGallery() {
+  const slider = document.getElementById('hero-slider');
   const mainPhoto = document.getElementById('hero-main-photo');
   const captionEl = document.getElementById('hero-photo-caption');
-  const thumbs = document.querySelectorAll('.hero-thumb');
-  if (!mainPhoto || !thumbs.length) return;
+  const counterEl = document.getElementById('hero-slide-counter');
+  const prevBtn = document.getElementById('hero-prev');
+  const nextBtn = document.getElementById('hero-next');
+  const dots = document.querySelectorAll('#hero-dots .hero-dot');
+  if (!slider || !mainPhoto) return;
 
-  thumbs.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const src = btn.getAttribute('data-src');
-      const caption = btn.getAttribute('data-caption');
-      if (!src) return;
+  let currentIndex = 0;
 
-      mainPhoto.src = src;
-      if (caption && captionEl) {
-        captionEl.textContent = caption;
-      }
-      thumbs.forEach((t) => t.classList.remove('is-active'));
-      btn.classList.add('is-active');
+  const showSlide = (index) => {
+    currentIndex = (index + HERO_SLIDES.length) % HERO_SLIDES.length;
+    const slide = HERO_SLIDES[currentIndex];
+    mainPhoto.classList.add('is-switching');
+    setTimeout(() => {
+      mainPhoto.src = slide.src;
+      mainPhoto.alt = slide.alt;
+      mainPhoto.classList.remove('is-switching');
+    }, 120);
+    if (captionEl) captionEl.textContent = slide.caption;
+    if (counterEl) counterEl.textContent = `${currentIndex + 1} / ${HERO_SLIDES.length}`;
+    dots.forEach((dot, i) => {
+      const active = i === currentIndex;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-selected', String(active));
     });
+  };
+
+  prevBtn?.addEventListener('click', () => showSlide(currentIndex - 1));
+  nextBtn?.addEventListener('click', () => showSlide(currentIndex + 1));
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => showSlide(Number(dot.getAttribute('data-slide')) || 0));
   });
+
+  // Поддержка свайпа пальцем на телефонах
+  let touchStartX = 0;
+  slider.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+  slider.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 40) showSlide(currentIndex + (dx < 0 ? 1 : -1));
+  }, { passive: true });
 }
 
 function initCatalogFilter() {
