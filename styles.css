@@ -1803,3 +1803,34 @@ body.evening-boost .evening-dot {
     grid-template-columns: 1fr;
   }
 }
+
+/* Footer Self-Employed Legal Details */
+.footer-legal {
+  margin-top: 1.35rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.footer-legal p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.footer-legal a {
+  color: var(--champagne);
+  transition: color 0.2s ease;
+}
+
+.footer-legal a:hover {
+  color: var(--gold);
+}
+
+.footer-offer-note {
+  font-size: 0.75rem;
+  color: rgba(237, 230, 214, 0.44);
+}
