@@ -8,11 +8,9 @@ const ORDER_EMAIL = 'gor_@bk.ru';
 // Номер счётчика Яндекс Метрики (подключён в <head> страниц).
 const YANDEX_METRIKA_ID = 115188419;
 
-// Ссылки на мессенджеры для быстрого заказа (замените заглушки на реальные):
-// MAX: https://max.ru/u/<ваш_код_из_профиля>
-// VK:  https://vk.me/<ваш_ник_или_club_id>
-const MAX_CHAT_URL = 'https://max.ru/u/YOUR_MAX_LINK';
-const VK_CHAT_URL = 'https://vk.me/m.obukhova93';
+// Ссылка на диалог сообщества VK для быстрого заказа:
+// VK: https://vk.me/<ваш_ник_или_club_id>
+const VK_CHAT_URL = 'https://vk.me/club244409382';
 
 document.addEventListener('DOMContentLoaded', () => {
   initYandexMetrika();
@@ -740,7 +738,7 @@ function trackMetrikaGoal(goalName, params = {}) {
   }
 }
 
-/* ---------- Кнопки быстрого заказа в MAX и VK ---------- */
+/* ---------- Кнопка быстрого заказа в VK ---------- */
 function buildOrderMessageFromForm() {
   const product = document.getElementById('product-select')?.value || '';
   const quantity = document.getElementById('quantity')?.value || '1';
@@ -778,7 +776,6 @@ function copyTextToClipboard(text) {
 
 function initMessengerButtons() {
   const buttons = [
-    { id: 'btn-order-max', url: MAX_CHAT_URL, key: 'max', label: 'MAX', supportsTextParam: true },
     { id: 'btn-order-vk', url: VK_CHAT_URL, key: 'vk', label: 'VK', supportsTextParam: false },
   ];
 
@@ -796,7 +793,7 @@ function initMessengerButtons() {
       trackMetrikaGoal('messenger_click', { messenger: label, product });
       trackMetrikaGoal(`messenger_${key}`, { product });
 
-      const isPlaceholder = !cleanUrl || cleanUrl.includes('YOUR_MAX_LINK') || cleanUrl.includes('YOUR_VK_ID');
+      const isPlaceholder = !cleanUrl || cleanUrl.includes('YOUR_VK_ID');
       if (isPlaceholder) {
         event.preventDefault();
         copyTextToClipboard(orderText);

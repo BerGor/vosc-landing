@@ -1731,7 +1731,7 @@ body.evening-boost .evening-dot {
   background: var(--gold);
 }
 
-/* Messenger Direct Order Buttons (MAX & VK) */
+/* Messenger Direct Order Button (VK) */
 .messenger-divider {
   display: flex;
   align-items: center;
@@ -1753,7 +1753,7 @@ body.evening-boost .evening-dot {
 
 .messenger-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 0.7rem;
 }
 
@@ -1774,17 +1774,6 @@ body.evening-boost .evening-dot {
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-}
-
-.btn-max {
-  border-color: rgba(110, 92, 255, 0.48);
-  background: rgba(110, 92, 255, 0.12);
-}
-.btn-max .messenger-icon { color: #9b8cff; }
-.btn-max:hover {
-  border-color: #9b8cff;
-  background: rgba(110, 92, 255, 0.22);
-  color: #fff;
 }
 
 .btn-vk {
